@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b6e4f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="เยี่ยมบ้าน อสพ.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>บันทึกเยี่ยมบ้าน อสพ.</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<script src="config.js"></script>
+<style>
+:root{--ink:#17221d;--mut:#5d6b64;--line:#c3cdc7;--bg:#f4f7f5;--pri:#0b6e4f;--pri-d:#08543c;--soft:#e3f0ea;--warn:#b4530a;--r:10px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Sarabun',system-ui,sans-serif;font-size:17px;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+.view{display:none}.view.on{display:block}
+.top{position:sticky;top:0;z-index:20;background:var(--pri);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.top h1{font-size:18px;margin:0;flex:1;font-weight:600;line-height:1.25}
+.top button{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:8px;min-height:40px;padding:0 12px;font-weight:600}
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 110px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:14px}
+h2{font-size:17px;margin:20px 0 8px;font-weight:700}
+label.l,.fld>label{display:block;font-size:15px;color:var(--mut);margin-bottom:4px;font-weight:500}
+input[type=text],input[type=number],input[type=date],input[type=time],select,textarea{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;background:#fff;font-size:17px}
+textarea{min-height:92px;resize:vertical;line-height:1.4}
+input:focus,select:focus,textarea:focus{outline:3px solid #9fd3bf;border-color:var(--pri)}
+.btn{display:block;width:100%;min-height:50px;border-radius:var(--r);border:1.5px solid var(--pri);background:#fff;color:var(--pri);font-weight:700;font-size:17px;cursor:pointer}
+.btn.primary{background:var(--pri);color:#fff}
+.btn:active{filter:brightness(.92)}
+.fld{margin-bottom:14px}
+.row{display:grid;gap:10px}
+.r2{grid-template-columns:1fr 1fr}.r3{grid-template-columns:1fr 1fr 1fr}
+.unit{display:flex;align-items:center;gap:8px}.unit span{color:var(--mut);white-space:nowrap}
+fieldset.grp{border:1px solid var(--line);border-radius:var(--r);background:#fff;margin:0 0 14px;padding:12px 12px 2px}
+fieldset.grp legend{font-weight:700;padding:0 6px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.badge{display:inline-block;background:var(--soft);color:var(--pri-d);border-radius:6px;padding:0 8px;font-size:14px;margin-right:4px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:flex;align-items:center;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:22px;background:#fff;font-size:16px;line-height:1.25}
+.chip input:checked+span{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}
+.chip input:checked+span::before{content:'✓';margin-right:6px}
+.chip input:focus-visible+span{outline:3px solid #9fd3bf;outline-offset:2px}
+.steps{position:sticky;top:60px;z-index:15;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 14px;border-bottom:1px solid var(--line)}
+.steps button{flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:#fff;font-weight:600;color:var(--mut)}
+.steps button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.sec{display:none}.sec.on{display:block}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;max-width:none}
+.bar .btn{min-height:48px}
+.bar .nav{flex:0 0 28%}
+.bar .save{flex:1}
+.item{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:10px}
+.item .t{font-weight:700}.item .s{color:var(--mut);font-size:15px;margin:2px 0 10px}
+.item .acts{display:flex;gap:8px}
+.item .acts button{flex:1;min-height:42px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-weight:600;cursor:pointer}
+.item .acts .pr{border-color:var(--pri);color:var(--pri)}
+.item .acts .del{flex:0 0 22%;color:#a32;}
+.empty{color:var(--mut);text-align:center;padding:26px 10px;border:1.5px dashed var(--line);border-radius:var(--r);background:#fff}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:24px;z-index:99;font-size:16px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}
+.toast.on{opacity:1}
+.note{font-size:14px;color:var(--mut);margin:-6px 0 14px}
+.draft{background:#fff4e5;border:1px solid #f0c48a;color:var(--warn);border-radius:8px;padding:8px 12px;margin-bottom:14px;font-size:15px}
+
+.tcard{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.tcard b{display:block;font-size:17px}.tcard span{color:var(--mut);font-size:15px}
+.tcard:active{background:var(--soft)}
+.qb{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:12px}
+.qt{font-weight:600;margin-bottom:8px;line-height:1.35}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fff;cursor:pointer;line-height:1.35;font-size:16px}
+.opt input{margin:3px 0 0;width:20px;height:20px;flex:0 0 auto;accent-color:var(--pri)}
+.opt:has(input:checked){border-color:var(--pri);background:var(--soft)}
+.opt .sc{margin-left:auto;font-style:normal;color:var(--mut);font-size:14px;padding-left:6px}
+.rbox{border-radius:var(--r);padding:14px;margin:6px 0 14px;border:1.5px solid var(--line);background:#fff;line-height:1.45}
+.rbox .rt{font-weight:700;font-size:18px;margin-bottom:4px}
+.rbox.ok{border-color:#5aa88a;background:#eaf6f0}
+.rbox.warn{border-color:#d9a441;background:#fff6e2}
+.rbox.bad{border-color:#c4553b;background:#fdeceb}
+.rbox.info{background:#f0f3f2}
+.rbox.alert{border-color:#c4553b;background:#fdeceb;color:#7a1f10;font-weight:600}
+.swd{font-size:56px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;margin:6px 0}
+.swr{display:flex;gap:10px}
+#toolShort{flex:1;font-weight:700;font-size:17px;align-self:center;line-height:1.25}
+.btn:disabled{opacity:.45;cursor:default}
+.steps button.tl{border-style:dashed;color:var(--pri);border-color:var(--pri)}
+
+.login{max-width:420px;margin:0 auto;padding:40px 18px}
+.login h1{font-size:22px;margin:0 0 4px}
+.login .sub{color:var(--mut);margin:0 0 22px;font-size:15px}
+.err{color:#a32;font-weight:600;min-height:1.4em;margin:8px 0}
+.badge.rev{background:#fff6e2;color:#8a5a00}.badge.ok{background:#dff3e8;color:#0b6e4f}.badge.fix{background:#fdeceb;color:#8a2a18}
+input:disabled,textarea:disabled,select:disabled{background:#eef1ef;color:#3a4540;-webkit-text-fill-color:#3a4540;opacity:1}
+.chip input:disabled+span{opacity:.6}
+.chip input:disabled{cursor:default}
+.utbl{width:100%;border-collapse:collapse;font-size:15px}
+.utbl td,.utbl th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+.top button#logoutBtn{font-size:14px}
+
+.netbar{border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:15px;line-height:1.5;background:#fff6e2;border:1px solid #f0c48a;color:#7a4a00}
+/* ===== พื้นที่พิมพ์ A4 ===== */
+#sheets{transform-origin:top center}
+.page{width:210mm;min-height:297mm;margin:0 auto 14px;background:#fff;padding:11mm 12mm;box-shadow:0 1px 8px rgba(0,0,0,.2);color:#000;font-size:10.5pt;line-height:1.3}
+.t{width:100%;border-collapse:collapse;table-layout:fixed}
+.t td,.t th{border:1px solid #000;padding:2.5px 6px;vertical-align:top;text-align:left;word-wrap:break-word}
+.t th{background:#e2e2e2;font-weight:700}
+.t td{min-height:1.5em}
+.t .hd{background:#d3d3d3;text-align:center;padding:6px}
+.t .hd .code{text-align:right;font-weight:700;font-size:10pt}
+.t .hd .ttl{font-weight:700;font-size:13pt}
+.t .sec{background:#d3d3d3;font-weight:700;display:table-cell}
+.t .txt{min-height:3.4em}
+.ln{display:inline-block;border-bottom:1px dotted #000;text-align:center;padding:0 3px;min-height:1.2em;vertical-align:baseline}
+.ln.lft{text-align:left}
+.bx{display:inline-block;margin-right:8px;white-space:normal}
+.b{display:inline-block;width:.85em;height:.85em;border:1px solid #000;margin-right:4px;vertical-align:-1px;position:relative}
+.b.on::after{content:'';position:absolute;left:.2em;top:-.05em;width:.28em;height:.6em;border:solid #000;border-width:0 2px 2px 0;transform:rotate(40deg)}
+.sig td{text-align:center;padding:6px 6px 8px}
+.pbar{position:sticky;top:0;z-index:30}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  .noprint,.toast{display:none!important}
+  #sheets{zoom:1!important;transform:none!important}
+  .page{margin:0;box-shadow:none;min-height:0;page-break-after:always;break-after:page}
+  .page:last-child{page-break-after:auto;break-after:auto}
+  .t td,.t th,.t .hd,.t .sec,.t th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== หน้าหลัก ===== -->
+<div id="home" class="view">
+  <div class="top"><h1>บันทึกเยี่ยมบ้าน อสพ.<br><small style="font-weight:400;font-size:13px">แบบ อสพ.ชข.04–07</small></h1><button id="logoutBtn">ออกจากระบบ</button></div>
+  <div class="wrap">
+    <div id="netBar" class="netbar" style="display:none"></div>
+    <div class="card" id="meCard"><div id="meName" style="font-weight:700;font-size:18px"></div><div id="meRole" class="note" style="margin:2px 0 10px"></div><div class="row r2"><button class="btn" id="pinBtn">เปลี่ยนรหัสผ่าน</button><button class="btn" id="usersBtn">จัดการผู้ใช้</button></div><button class="btn" id="installBtn" style="display:none;margin-top:10px">ติดตั้งแอปบนเครื่องนี้</button><div id="installHint" class="note" style="display:none;margin:10px 0 0"></div></div>
+    <div class="card" id="searchCard" style="display:none"><label class="l" for="who">ค้นหา (ชื่อ อสพ. / รหัสผู้รับบริการ)</label><input type="text" id="who"><div class="fld" style="margin:10px 0 0"><label>แสดง</label><select id="stFilter"><option value="">ทั้งหมด</option><option value="รอตรวจ">รอตรวจ</option><option value="ให้แก้ไข">ให้แก้ไข</option><option value="รับรองแล้ว">รับรองแล้ว</option></select></div></div>
+    <div class="row" style="gap:10px"><button class="btn primary newBtn" data-t="04">+ แบบ 04 ผู้สูงอายุ/ผู้มีภาวะพึ่งพิง</button><button class="btn primary newBtn" data-t="05">+ แบบ 05 โรคไม่ติดต่อเรื้อรัง (NCDs)</button><button class="btn primary newBtn" data-t="06">+ แบบ 06 แม่และเด็ก</button><button class="btn primary newBtn" data-t="07">+ แบบ 07 สุขภาพจิตและยาเสพติด</button></div>
+    <button class="btn" id="toolsBtn" style="margin-top:10px">ภาคผนวก: เครื่องมือประเมิน</button>
+    <h2>รายการที่บันทึกไว้</h2>
+    <div id="list"><div class="empty">กำลังโหลด…</div></div>
+  </div>
+</div>
+
+<!-- ===== ฟอร์มกรอก ===== -->
+<div id="formView" class="view">
+  <div class="top">
+    <button id="backHome" aria-label="กลับ">‹ กลับ</button>
+    <h1 id="formTitle">บันทึกการเยี่ยมใหม่</h1>
+    <button id="printBtn">พิมพ์</button>
+  </div>
+  <div class="steps" id="steps"></div>
+  <div class="wrap" id="secs"></div>
+  <div class="bar">
+    <button class="btn nav" id="prevBtn">‹ ก่อนหน้า</button>
+    <button class="btn primary save" id="saveBtn">บันทึก</button>
+    <button class="btn nav" id="nextBtn">ถัดไป ›</button>
+  </div>
+</div>
+
+<!-- ===== ตัวอย่างก่อนพิมพ์ ===== -->
+<div id="printView" class="view">
+  <div class="top noprint pbar">
+    <button id="backForm">‹ กลับ</button>
+    <h1>ตัวอย่างก่อนพิมพ์ (A4 สองหน้า)</h1>
+    <button id="doPrint">พิมพ์ / PDF</button>
+  </div>
+  <div id="sheets" style="padding-top:12px"></div>
+</div>
+
+<!-- ===== เข้าสู่ระบบ ===== -->
+<div id="loginView" class="view on">
+  <div class="login">
+    <h1>บันทึกเยี่ยมบ้าน อสพ.</h1>
+    <p class="sub">เข้าสู่ระบบด้วยรหัสประจำตัว</p>
+    <div class="fld"><label for="lgId">รหัสประจำตัว</label><input type="text" id="lgId" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+    <div class="fld"><label for="lgPin">รหัสผ่าน</label><input type="password" id="lgPin" autocomplete="current-password"></div>
+    <div class="err" id="lgErr"></div>
+    <button class="btn primary" id="loginBtn">เข้าสู่ระบบ</button>
+    <p class="note" style="margin-top:16px">ลืมรหัสผ่าน ให้แจ้งเจ้าหน้าที่เพื่อตั้งรหัสผ่านใหม่</p>
+  </div>
+</div>
+
+<!-- ===== เปลี่ยนรหัสผ่าน ===== -->
+<div id="pinView" class="view">
+  <div class="top"><button id="pinBack">‹ กลับ</button><h1>เปลี่ยนรหัสผ่าน</h1></div>
+  <div class="wrap">
+    <div class="card">
+      <div class="fld"><label>รหัสผ่านเดิม</label><input type="password" id="pOld" autocomplete="current-password"></div>
+      <div class="fld"><label>รหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร)</label><input type="password" id="pNew" autocomplete="new-password"></div>
+      <div class="fld"><label>ยืนยันรหัสผ่านใหม่</label><input type="password" id="pNew2" autocomplete="new-password"></div>
+      <div class="err" id="pErr"></div>
+      <button class="btn primary" id="pSave">บันทึกรหัสผ่านใหม่</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== จัดการผู้ใช้ (เจ้าหน้าที่) ===== -->
+<div id="usersView" class="view">
+  <div class="top"><button id="usersBack">‹ กลับ</button><h1>จัดการผู้ใช้</h1></div>
+  <div class="wrap">
+    <div class="card">
+      <div class="qt" id="uFormTitle">เพิ่ม/แก้ไขผู้ใช้</div>
+      <div class="row r2">
+        <div class="fld"><label>รหัสประจำตัว</label><input type="text" id="uId" autocapitalize="off" spellcheck="false"></div>
+        <div class="fld"><label>ชื่อ-สกุล</label><input type="text" id="uName"></div>
+      </div>
+      <div class="row r2">
+        <div class="fld"><label>บทบาท</label><select id="uRole"><option>อสพ.</option><option>เจ้าหน้าที่</option></select></div>
+        <div class="fld"><label>สถานะ</label><select id="uActive"><option>ใช้งาน</option><option>ปิด</option></select></div>
+      </div>
+      <div class="fld"><label>รหัสผ่าน (ผู้ใช้เดิมเว้นว่าง = ไม่เปลี่ยน)</label><input type="text" id="uPin" autocomplete="off"></div>
+      <div class="err" id="uErr"></div>
+      <div class="row r2"><button class="btn primary" id="uSave">บันทึกผู้ใช้</button><button class="btn" id="uClear">ล้างฟอร์ม</button></div>
+    </div>
+    <div class="card">
+      <div class="qt">นำเข้า อสพ. หลายคน</div>
+      <div class="note" style="margin:0 0 8px">บรรทัดละ 1 คน: รหัส,ชื่อ-สกุล,รหัสผ่าน (เว้นรหัสผ่านว่าง = ระบบสุ่ม 4 หลักให้)</div>
+      <textarea id="uBulk" placeholder="6601,นางสาวสมหญิง ใจดี,&#10;6602,นายสมชาย รักเรียน,2468"></textarea>
+      <button class="btn" id="uImport" style="margin-top:10px">นำเข้า</button>
+      <div id="uImportRes" style="margin-top:10px"></div>
+    </div>
+    <h2>ผู้ใช้ทั้งหมด</h2>
+    <div id="uList"></div>
+  </div>
+</div>
+
+<!-- ===== ภาคผนวก: เครื่องมือประเมิน ===== -->
+<div id="toolsView" class="view">
+  <div class="top"><button id="toolBack">‹ กลับ</button><h1 id="toolsTitle">ภาคผนวก เครื่องมือประเมิน</h1></div>
+  <div class="wrap" id="toolBody"></div>
+  <div class="bar" id="toolBar" style="display:none"><div id="toolShort"></div><button class="btn primary" id="toolApply" style="flex:0 0 46%">ใส่ผลในฟอร์ม</button></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const API_URL=(window.APP_CONFIG&&window.APP_CONFIG.API_URL)||'';
+const gs=(fn,...a)=>{
+  if(!API_URL||API_URL.includes('XXXX'))return Promise.reject(new Error('ยังไม่ได้ตั้งค่า API_URL ในไฟล์ config.js'));
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),30000);
+  const netErr=()=>{const e=new Error('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ (ตรวจสัญญาณอินเทอร์เน็ต)');e.net=true;return e};
+  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args:a}),signal:ctl.signal})
+    .catch(()=>{throw netErr()})
+    .then(r=>r.text().catch(()=>{throw netErr()}))
+    .then(t=>{let j;try{j=JSON.parse(t)}catch(_){throw new Error('เซิร์ฟเวอร์ตอบกลับผิดปกติ (ตรวจว่า Deploy เป็น “Anyone” และใช้ลิงก์ที่ลงท้าย /exec)')}
+      if(!j.ok)throw new Error(j.error);return j.data})
+    .finally(()=>clearTimeout(tm));
+};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nl=s=>esc(s).replace(/\n/g,'<br>');
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)}
+function show(id){$$('.view').forEach(v=>v.classList.toggle('on',v.id===id));window.scrollTo(0,0)}
+
+/* ---------- ตัวช่วยสร้างฟอร์ม ---------- */
+const chip=(k,v,type)=>`<label class="chip"><input type="${type}" data-k="${k}" ${type==='radio'?`name="${k}"`:''} value="${v}"><span>${v}</span></label>`;
+const chips=(k,vals,type='checkbox')=>`<div class="chips">${vals.map(v=>chip(k,v,type)).join('')}</div>`;
+const inp=(k,label,attr='type="text"')=>`<div class="fld"><label>${label}</label><input data-k="${k}" ${attr}></div>`;
+const num=(k,label,attr='')=>inp(k,label,`type="number" inputmode="decimal" ${attr}`);
+const area=(k,label)=>`<div class="fld"><label>${label}</label><textarea data-k="${k}"></textarea></div>`;
+const grp=(legend,html)=>`<fieldset class="grp"><legend>${legend}</legend>${html}</fieldset>`;
+const sub=(html)=>`<div style="margin:0 0 14px">${html}</div>`;
+
+const caseChips=n=>chips('caseNo',Array.from({length:n},(_,i)=>String(i+1)),'radio');
+const secA=n=>({n:'ก ข้อมูลทั่วไป',html:`
+ <div class="card">
+  <div class="fld"><label>ผู้เข้ารับการอบรม (ชื่อ-สกุล)</label><input type="text" data-k="trainee" id="traineeIn"></div>
+  <div class="fld"><label>เคสที่</label>${caseChips(n)}</div>
+ </div>
+ <div class="card">
+  <div class="row r2">${inp('visitDate','วันที่เยี่ยม','type="date"')}${inp('visitNo','การเยี่ยมครั้งที่','type="number" inputmode="numeric" min="1"')}</div>
+  <div class="row r2">${inp('timeFrom','เวลา เริ่ม','type="time"')}${inp('timeTo','ถึง','type="time"')}</div>
+  <div class="row r2">${inp('clientCode','รหัสผู้รับบริการ')}${inp('village','หมู่ที่','type="text" inputmode="numeric"')}</div>
+  <div class="fld"><label>เพศ</label>${chips('sex',['ชาย','หญิง'],'radio')}</div>
+  <div class="fld" style="max-width:160px">${num('age','อายุ (ปี)','min="0" max="120"')}</div>
+  <div class="row r2">${inp('caregiver','ผู้ดูแลหลัก')}${inp('relation','ความสัมพันธ์')}</div>
+ </div>
+ ${grp('สิทธิการรักษา',chips('rights',['บัตรทอง','ปกส.','ข้าราชการ','อื่น ๆ'])+`<div style="height:10px"></div>`+inp('rightsOther','ระบุสิทธิอื่น ๆ'))}
+ ${grp('ผู้ร่วมเยี่ยม',chips('companions',['อาจารย์พี่เลี้ยง','อสม.','CG','อื่น ๆ'])+`<div style="height:10px"></div>`+inp('companionsOther','ระบุผู้ร่วมเยี่ยมอื่น ๆ'))}
+ ${grp('การยินยอม (PDPA)',chips('pdpa',['วาจา','ลายลักษณ์อักษร (กรณีถ่ายภาพ)'])+`<div style="height:12px"></div>`)}
+`});
+const secB04={n:'ข ประเมินสุขภาพ',html:`
+ ${grp('โรค/สาเหตุพึ่งพิง',area('cause',''))}
+ ${grp('Barthel ADL',`<div class="fld" style="max-width:220px"><label>คะแนน ADL (เต็ม 20)</label><input data-k="adlScore" id="adlScore" type="number" inputmode="numeric" min="0" max="20"></div>${chips('adlGroup',['กลุ่มที่ 1 ติดสังคม (12–20)','กลุ่มที่ 2 ติดบ้าน (5–11)','กลุ่มที่ 3 ติดเตียง (0–4)'],'radio')}<div class="note" style="margin-top:8px">พิมพ์คะแนนแล้วระบบเลือกกลุ่มให้อัตโนมัติ</div>`)}
+ ${grp('สัญญาณชีพ',`
+  <div class="row r2"><div class="fld"><label>BP บน</label><input data-k="bpS" type="number" inputmode="numeric"></div><div class="fld"><label>BP ล่าง (mmHg)</label><input data-k="bpD" type="number" inputmode="numeric"></div></div>
+  <div class="row r3">${num('pr','PR /min')}${num('rr','RR /min')}${num('bt','BT °C','step="0.1"')}</div>
+  <div class="fld" style="max-width:200px">${num('spo2','SpO₂ %')}</div>
+  <div class="fld"><label>การแปลผล</label>${chips('vitalsResult',['ปกติ','ผิดปกติ (รายงานอาจารย์พี่เลี้ยง)'],'radio')}</div>
+  ${inp('vitalsNote','ระบุความผิดปกติ')}`)}
+ ${grp('แผลกดทับ',`${chips('ulcer',['ไม่พบ','ระยะ 1','ระยะ 2','ระยะ 3','ระยะ 4','ประเมินระยะไม่ได้','DTI'],'radio')}<div style="height:12px"></div>
+  ${inp('ulcerSite','ตำแหน่ง')}
+  <div class="row r2">${num('ulcerW','ขนาด กว้าง (ซม.)','step="0.1"')}${num('ulcerL','× ยาว (ซม.)','step="0.1"')}</div>
+  ${inp('ulcerDesc','ลักษณะ')}`)}
+ ${grp('ความเสี่ยงพลัดตกหกล้ม',`
+  <div class="row r2">${num('tug','TUG (วินาที)','step="0.1"')}${num('frat','Thai FRAT (คะแนน)')}</div>
+  <div class="fld"><label>ผลลัพธ์</label>${chips('fallResult',['เสี่ยงต่ำ','เสี่ยงสูง'],'radio')}</div>
+  <div class="fld"><label>จุดเสี่ยงในบ้าน</label>${chips('fallRisks',['ห้องน้ำ','บันได','พื้นลื่น/ต่างระดับ','แสงสว่างไม่พอ','อื่น ๆ'])}</div>
+  ${inp('fallRiskOther','ระบุจุดเสี่ยงอื่น ๆ')}`)}
+ ${grp('โภชนาการ/ขับถ่าย',chips('nutrition',['ปกติ','มีปัญหา'],'radio')+`<div style="height:12px"></div>`+inp('nutritionNote','ระบุปัญหา'))}
+ ${grp('สภาพแวดล้อมในบ้าน',chips('env',['ปลอดภัย เหมาะสม','ต้องปรับปรุง'],'radio')+`<div style="height:12px"></div>`+inp('envNote','ระบุสิ่งที่ต้องปรับปรุง'))}
+ ${grp('ภาระผู้ดูแล',`
+  <div class="row r2">${num('st5','ST-5 (เต็ม 15)','min="0" max="15"')}${inp('burdenOther','เครื่องมืออื่น ๆ (ระบุ)')}</div>
+  <div class="fld"><label>ผลลัพธ์</label>${chips('burden',['ปกติ','เครียดปานกลาง','เครียดมาก/ภาวะหมดไฟ (รายงานอาจารย์พี่เลี้ยง)'],'radio')}</div>`)}
+`};
+const secC04={n:'ค กิจกรรมการดูแล',html:`
+ ${grp('กิจกรรมที่ปฏิบัติในการเยี่ยมครั้งนี้',chips('acts',['ประเมิน ADL','จัดท่า/พลิกตะแคงตัว','ROM Exercise','ทำแผลพื้นฐานตามแผนการดูแล','ทบทวนการใช้ยา','สอน/สาธิตผู้ดูแล','แนะนำการปรับสภาพบ้าน','อื่น ๆ'])+`<div style="height:12px"></div>`+inp('actTeach','สอน/สาธิตผู้ดูแล เรื่อง')+inp('actOther','อื่น ๆ (ระบุ)'))}
+`};
+const secD={n:'ง ส่งต่อ/นัด',html:`
+ ${grp('การประสานงาน/ส่งต่อ/นัดติดตาม',chips('coord',['ไม่ต้องส่งต่อ ติดตามตามแผน','รายงานอาจารย์พี่เลี้ยง','ปรึกษาทางไกล (Tele-consult)','ส่งต่อ รพ.สต./รพ.'])+`<div style="height:12px"></div>`+inp('referReason','ส่งต่อ รพ.สต./รพ. (ระบุเหตุผล)'))}
+ <div class="card">${inp('nextVisit','นัดเยี่ยมครั้งต่อไปวันที่','type="date"')}</div>
+`};
+const secE={n:'จ สรุป/เรียนรู้',html:`
+ <div class="card">${area('problem','ปัญหาสำคัญของเคส')}${area('learned','สิ่งที่ได้เรียนรู้')}${area('develop','สิ่งที่ต้องพัฒนาต่อ')}</div>
+`};
+const secF={n:'ฉ อาจารย์พี่เลี้ยง',html:`
+ <div class="note">ส่วนความเห็นและวันที่ของอาจารย์พี่เลี้ยง เจ้าหน้าที่เป็นผู้กรอกหลังตรวจบันทึก ผู้เข้ารับการอบรมกรอกได้เฉพาะวันที่ของตนเอง</div>
+ ${grp('ความเห็นของอาจารย์พี่เลี้ยง',chips('opinion',['บันทึกครบถ้วนถูกต้อง นับเป็นเคสที่สมบูรณ์','ให้แก้ไข/เพิ่มเติม'],'radio')+`<div style="height:12px"></div>`+inp('opinionFix','ให้แก้ไข/เพิ่มเติม (ระบุ)')+area('suggest','ข้อเสนอแนะ'))}
+ <div class="card">${inp('mentorName','ชื่ออาจารย์พี่เลี้ยง (พิมพ์ใต้ลายเซ็น)')}${inp('mentorDate','วันที่ (อาจารย์พี่เลี้ยง)','type="date"')}${inp('traineeDate','วันที่ (ผู้เข้ารับการอบรม)','type="date"')}</div>
+`};
+const secB05={n:'ข ประเมินสุขภาพ',html:`
+ ${grp('โรค/ภาวะ',chips('dz',['เบาหวาน (DM)','ความดันโลหิตสูง (HT)','ไตเรื้อรัง (CKD)','หลอดเลือดสมอง/หัวใจ','กลุ่มเสี่ยง DM/HT','อื่น ๆ'])+`<div style="height:6px"></div>`+inp('dzOther','ระบุโรค/ภาวะอื่น ๆ')+`<div style="max-width:220px">`+num('dzYears','ระยะเวลาที่ป่วย (ปี)','min="0" step="0.5"')+`</div>`)}
+ ${grp('ผลการตรวจวันนี้',`
+  <div class="row r2">${num('dtx','DTX (mg/dL)')}${inp('dtxTime','เวลา','type="time"')}</div>
+  <div class="fld">${chips('dtxType',['งดอาหาร ≥ 8 ชม.','หลังอาหาร 2 ชม.','สุ่ม'],'radio')}</div>
+  <div class="row r2"><div class="fld"><label>BP บน</label><input data-k="bpS" type="number" inputmode="numeric"></div><div class="fld"><label>BP ล่าง (mmHg)</label><input data-k="bpD" type="number" inputmode="numeric"></div></div>
+  <div class="row r2">${num('pr','PR /min')}${num('weight','น้ำหนัก (กก.)','step="0.1"')}</div>
+  <div class="row r2">${num('height','ส่วนสูง (ซม.)','step="0.1"')}${num('bmi','BMI (กก./ม.²)','step="0.1"')}</div>
+  ${num('waist','รอบเอว (ซม.)','step="0.1"')}
+  <div class="note">BMI คำนวณให้เองเมื่อกรอกน้ำหนักและส่วนสูง</div>`)}
+ ${grp('ปิงปอง 7 สี',chips('pp',['ขาว (ปกติ)','เขียวอ่อน (เสี่ยง)','เขียวเข้ม (ป่วย ควบคุมได้)','เหลือง (ระดับ 1)','ส้ม (ระดับ 2)','แดง (ระดับ 3 – รายงานทันที)','ดำ (มีภาวะแทรกซ้อน)'],'radio'))}
+ ${grp('ภาวะแทรกซ้อน',chips('comp',['ไม่พบ','อาการน้ำตาลต่ำ','อาการน้ำตาลสูง','อาการ F.A.S.T.','แผล/ชาที่เท้า','บวม/หอบ (ภาวะน้ำเกิน)','ตามัว','อื่น ๆ'])+`<div style="height:2px"></div>`+inp('compOther','ระบุภาวะแทรกซ้อนอื่น ๆ'))}
+ ${grp('การใช้ยา',chips('med',['ใช้ยาสม่ำเสมอ','ลืม/ขาดยา','มีอาการข้างเคียง'])+`<div style="height:2px"></div>
+  <div class="row r2">${num('medMissDays','ลืม/ขาดยา (วัน)')}${inp('medMissReason','เหตุผล')}</div>
+  ${inp('medSide','อาการข้างเคียง (ระบุ)')}
+  ${area('medList','ยาที่ใช้')}
+  <div class="fld"><label>ยาสมุนไพร/ผลิตภัณฑ์เสริมอาหาร</label>${chips('herb',['ไม่มี','มี'],'radio')}</div>
+  ${inp('herbNote','ระบุยาสมุนไพร/ผลิตภัณฑ์เสริมอาหาร')}`)}
+ ${grp('พฤติกรรมสุขภาพ 3อ. 2ส. — ปัญหาที่พบ',chips('beh',['อาหาร','ออกกำลังกาย','อารมณ์','สูบบุหรี่','ดื่มสุรา','ไม่พบ']))}
+`};
+const secC05={n:'ค ปรับพฤติกรรม',html:`
+ <div class="card"><div class="note" style="margin:0 0 10px">การดูแลและการสนับสนุนการปรับเปลี่ยนพฤติกรรม</div>${area('advice','คำแนะนำที่ให้')}${area('goal','เป้าหมายร่วม')}</div>
+`};
+const secB06={n:'ข ประเมินสุขภาพ',html:`
+ ${grp('ประเภทเคส',chips('ctype',['หญิงตั้งครรภ์ (ANC)','มารดาหลังคลอด','เด็ก 0–5 ปี (WCC)','เคสซับซ้อน','มารดาวัยรุ่น','มารดาใช้สารเสพติด','เด็กพัฒนาการล่าช้า','อื่น ๆ'])+inp('ctypeOther','ระบุประเภทอื่น ๆ'))}
+ ${grp('กรณีหญิงตั้งครรภ์',`
+  ${num('ancGA','GA (สัปดาห์)')}
+  <div class="row r3">${num('ancG','G')}${num('ancP','P')}${num('ancA','A')}</div>
+  <div class="row r2">${num('ancL','L')}${num('ancW','น้ำหนัก (กก.)','step="0.1"')}</div>
+  <div class="row r2"><div class="fld"><label>BP บน</label><input data-k="ancBpS" type="number" inputmode="numeric"></div><div class="fld"><label>BP ล่าง (mmHg)</label><input data-k="ancBpD" type="number" inputmode="numeric"></div></div>
+  ${num('ancFirstGA','ฝากครรภ์ครั้งแรกเมื่อ GA (สัปดาห์)')}
+  <div class="fld">${chips('ancEarly',['≤ 12 สัปดาห์'])}</div>
+  ${num('ancVisits','ฝากครรภ์แล้ว (ครั้ง)')}
+  <div class="fld">${chips('ancOnTime',['มาตามนัดต่อเนื่อง'])}</div>`)}
+ ${grp('กรณีมารดาหลังคลอด',`
+  <div class="row r2">${num('pncDays','หลังคลอด (วัน)')}${num('pncVisit','ดูแลหลังคลอดครั้งที่ (/3)','min="1" max="3"')}</div>
+  <div class="fld">${chips('pncType',['คลอดปกติ','ผ่าตัดคลอด'],'radio')}</div>
+  <div class="fld"><label>การคัดกรองซึมเศร้า 2Q</label>${chips('dep2q',['ปกติ','ผิดปกติ (รายงานอาจารย์พี่เลี้ยง)'],'radio')}</div>`)}
+ ${grp('กรณีเด็ก/ทารก',`
+  <div class="row r3">${num('cAge','อายุ (เดือน)')}${num('cW','น้ำหนัก (กก.)','step="0.01"')}${num('cH','สูง/ยาว (ซม.)','step="0.1"')}</div>
+  <div class="fld"><label>การเจริญเติบโต</label>${chips('growth',['ตามเกณฑ์','ไม่ตามเกณฑ์'],'radio')}</div>
+  <div class="fld"><label>พัฒนาการตาม DSPM</label>${chips('dspm',['สมวัย','สงสัยล่าช้า'],'radio')}</div>
+  <div class="fld"><label>สงสัยล่าช้า ด้าน</label>${chips('dspmAreas',['GM','FM','RL','EL','PS (ส่งต่อ)'])}</div>
+  <div class="fld"><label>วัคซีน</label>${chips('vaccine',['ครบตามวัย','ไม่ครบ'],'radio')}</div>
+  ${inp('vaccineNote','วัคซีนไม่ครบ ระบุ')}`)}
+ ${grp('สัญญาณอันตราย — มารดา',chips('dgMom',['ไม่พบ','ปวดศีรษะรุนแรง/ตาพร่า','บวมมาก','เลือดออก','ลูกดิ้นน้อยลง','ไข้','ซึมเศร้า']))}
+ ${grp('สัญญาณอันตราย — ทารก',chips('dgBaby',['ไม่พบ','ตัวเหลือง','ดูดนมไม่ดี','ไข้/ตัวเย็น','หายใจเร็ว','สะดืออักเสบ']))}
+ ${grp('นมแม่/โภชนาการ',chips('feed',['นมแม่อย่างเดียว','นมแม่ร่วมกับนมผสม','นมผสม','อาหารตามวัย'])+inp('feedNote','ปัญหา'))}
+ ${grp('สภาพแวดล้อมในบ้าน',`<div class="fld"><label>ความปลอดภัย</label>${chips('envSafe',['เหมาะสม','ปรับปรุง'],'radio')}</div><div class="fld"><label>ความสะอาด</label>${chips('envClean',['เหมาะสม','ปรับปรุง'],'radio')}</div><div class="fld"><label>การกระตุ้นพัฒนาการ</label>${chips('envStim',['เหมาะสม','ปรับปรุง'],'radio')}</div>`)}
+`};
+const secC06={n:'ค กิจกรรมการดูแล',html:`
+ ${grp('กิจกรรมที่ปฏิบัติในการเยี่ยมครั้งนี้',chips('acts',['ตรวจสอบสมุดสีชมพู','ให้คำแนะนำการดูแลตนเองขณะตั้งครรภ์/หลังคลอด','สอนท่าอุ้มให้นม/การบีบเก็บน้ำนม','สอนการกระตุ้นพัฒนาการตามคู่มือ DSPM','แนะนำนัดฝากครรภ์/วัคซีน','อื่น ๆ'])+inp('actOther','อื่น ๆ (ระบุ)'))}
+`};
+const secB07={n:'ข ประเมินสุขภาพ',html:`
+ ${grp('ประเภทเคส',chips('ctype',['จิตเวชกลุ่มสีเขียว (อาการคงที่)','จิตเวชกลุ่มสีเหลือง (ติดตามใกล้ชิด)','ผู้สูงอายุที่อยู่บ้านเพียงลำพัง','ผู้ผ่านการบำบัดยาเสพติด']))}
+ ${grp('ข้อมูลพื้นฐาน',inp('diag','การวินิจฉัย (จากเวชระเบียน ถ้ามี)')+inp('dischargeDate','จำหน่ายจาก รพ. เมื่อ','type="date"')+inp('hxMiss','ประวัติการรักษา/การขาดนัด'))}
+ ${grp('ผลการคัดกรอง',`
+  <div class="row r3">${num('q2','2Q (/2)','min="0" max="2"')}${num('q9','9Q (/27)','min="0" max="27"')}${num('st5','ST-5 (/15)','min="0" max="15"')}</div>
+  <div class="fld"><label>ผล 2Q</label>${chips('q2res',['ปกติ','ผิดปกติ'],'radio')}</div>
+  <div class="row r2">${inp('assistSub','ASSIST สารหลัก')}${num('assistScore','คะแนน ASSIST')}</div>
+  <div class="fld"><label>ความเสี่ยง (ASSIST)</label>${chips('assistRisk',['ต่ำ','ปานกลาง','สูง'],'radio')}</div>
+  ${inp('interp','การแปลผลโดยรวม')}`)}
+ ${grp('การสังเกตอาการ',`
+  <div class="fld"><label>อารมณ์</label>${chips('mood',['ปกติ','ซึมเศร้า','หงุดหงิด'],'radio')}</div>
+  <div class="fld"><label>พฤติกรรม</label>${chips('behav',['ปกติ','แยกตัว','ก้าวร้าว'],'radio')}</div>
+  <div class="fld"><label>การรับรู้</label>${chips('percep',['ปกติ','หูแว่ว/ประสาทหลอน'],'radio')}</div>
+  <div class="fld"><label>การนอน</label>${chips('sleep',['ปกติ','ผิดปกติ'],'radio')}</div>
+  <div class="fld"><label>อาการข้างเคียงจากยา</label>${chips('sideEff',['ไม่มี','มี'],'radio')}</div>
+  ${inp('sideNote','ระบุอาการข้างเคียง')}`)}
+ ${grp('การติดตามการกินยา',`
+  <div class="fld">${chips('adh',['กินยาสม่ำเสมอ','ขาดยา'],'radio')}</div>
+  <div class="row r2">${num('missDays','ขาดยา (วัน)')}${inp('missReason','เหตุผล')}</div>
+  <div class="fld"><label>ผู้ดูแลยา</label>${chips('keeper',['ตนเอง','ญาติ'],'radio')}</div>
+  ${area('meds','ยาที่ใช้')}`)}
+ ${grp('ความเสี่ยงทำร้าย',`${chips('selfharm',['ไม่มี','มีความคิด','มีแผนการ/เคยพยายาม'],'radio')}<div class="note" style="margin-top:-2px"><b>ถ้าเลือก “มีแผนการ/เคยพยายาม” ให้รายงานอาจารย์พี่เลี้ยงทันที (แผนภาพที่ 3)</b></div>`)}
+`};
+const secC07={n:'ค กิจกรรมการดูแล',html:`
+ ${grp('การให้ PFA (Look–Listen–Link)',inp('pfaLook','Look')+inp('pfaListen','Listen')+inp('pfaLink','Link'))}
+ <div class="card">${area('stigma','การลดการตีตรา')}</div>
+`};
+const FORMS={
+ '04':{code:'อสพ.ชข.04',title:'แบบบันทึกการเยี่ยมบ้าน กลุ่มผู้สูงอายุ/ผู้มีภาวะพึ่งพิง',total:3,secs:()=>[secA(3),secB04,secC04,secD,secE,secF]},
+ '05':{code:'อสพ.ชข.05',title:'แบบบันทึกการเยี่ยมบ้าน กลุ่มโรคไม่ติดต่อเรื้อรัง (NCDs)',total:5,secs:()=>[secA(5),secB05,secC05,secD,secE,secF]},
+ '06':{code:'อสพ.ชข.06',title:'แบบบันทึกการเยี่ยมบ้าน กลุ่มแม่และเด็ก',total:2,secs:()=>[secA(2),secB06,secC06,secD,secE,secF]},
+ '07':{code:'อสพ.ชข.07',title:'แบบบันทึกการเยี่ยมบ้าน กลุ่มสุขภาพจิตและยาเสพติด',total:2,secs:()=>[secA(2),secB07,secC07,secD,secE,secF]}
+};
+
+/* ---------- สถานะ ---------- */
+let curId=null, curStep=0, records=[], dirty=false, SECTIONS=[], curType='04';
+const last={}; // สำหรับกดซ้ำเพื่อยกเลิก radio
+
+function buildForm(type){curType=type;SECTIONS=FORMS[type].secs();
+  $('#steps').innerHTML=SECTIONS.map((s,i)=>`<button data-i="${i}">${s.n}</button>`).join('')+(ME&&ME.role===ROLE_STAFF?'':'<button data-tool="1" class="tl">เครื่องมือ</button>');
+  $('#secs').innerHTML=SECTIONS.map((s,i)=>`<div class="sec" data-i="${i}">${s.html}</div>`).join('');
+  $('#steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tool){openTools('form');return}go(+b.dataset.i)};
+}
+function go(i){
+  curStep=Math.max(0,Math.min(SECTIONS.length-1,i));
+  $$('.sec').forEach(s=>s.classList.toggle('on',+s.dataset.i===curStep));
+  $$('#steps button').forEach(b=>{const on=+b.dataset.i===curStep;b.classList.toggle('on',on);if(on)b.scrollIntoView({inline:'center',block:'nearest'})});
+  $('#prevBtn').style.visibility=curStep===0?'hidden':'visible';
+  $('#nextBtn').style.visibility=curStep===SECTIONS.length-1?'hidden':'visible';
+  window.scrollTo(0,0);
+}
+function collect(){
+  const o={};
+  $$('#secs [data-k]').forEach(e=>{const k=e.dataset.k;
+    if(e.type==='checkbox'){(o[k]=o[k]||[]);if(e.checked)o[k].push(e.value)}
+    else if(e.type==='radio'){if(e.checked)o[k]=e.value;else if(!(k in o))o[k]=''}
+    else o[k]=e.value});
+  o.formType=curType;
+  return o;
+}
+function fill(o){
+  $$('#secs [data-k]').forEach(e=>{const v=o[e.dataset.k];
+    if(e.type==='checkbox')e.checked=Array.isArray(v)&&v.includes(e.value);
+    else if(e.type==='radio'){e.checked=(v===e.value);if(e.checked)last[e.name]=e.value}
+    else e.value=v==null?'':v});
+  $$('#secs input[type=radio]').forEach(r=>{if(!r.checked&&last[r.name]!==undefined&&!$$(`input[name="${r.name}"]:checked`).length)last[r.name]=''});
+}
+function clearForm(){
+  Object.keys(last).forEach(k=>delete last[k]);
+  fill({});
+  $('#traineeIn').value=ME?ME.name:'';
+}
+
+/* radio กดซ้ำ = ยกเลิก */
+document.addEventListener('click',ev=>{
+  const e=ev.target;
+  if(e.matches&&e.matches('#secs input[type=radio]')){
+    if(last[e.name]===e.value){e.checked=false;last[e.name]=''}else last[e.name]=e.value;
+    changed();
+  }
+});
+document.addEventListener('input',ev=>{
+  if(ev.target.dataset&&(ev.target.dataset.k==='weight'||ev.target.dataset.k==='height')){
+    const w=parseFloat($('[data-k=weight]').value),h=parseFloat($('[data-k=height]').value)/100;
+    if(w>0&&h>0)$('[data-k=bmi]').value=(w/(h*h)).toFixed(1);
+  }
+  if(ev.target.id==='adlScore'){
+    const n=parseInt(ev.target.value,10);
+    if(!isNaN(n)){
+      const g=n>=12?'กลุ่มที่ 1 ติดสังคม (12–20)':n>=5?'กลุ่มที่ 2 ติดบ้าน (5–11)':'กลุ่มที่ 3 ติดเตียง (0–4)';
+      $$('input[name="adlGroup"]').forEach(r=>{r.checked=r.value===g;if(r.checked)last.adlGroup=g});
+    }
+  }
+  if(ev.target.closest&&ev.target.closest('#secs'))changed();
+});
+document.addEventListener('change',ev=>{if(ev.target.closest&&ev.target.closest('#secs'))changed()});
+function changed(){dirty=true;store.set('asp04_draft_'+ME.id+'_'+curType,JSON.stringify({id:curId,data:collect()}))}
+
+/* ---------- หน้าหลัก ---------- */
+const thDate=iso=>{if(!iso)return'—';const[y,m,d]=iso.split('-');return`${+d}/${+m}/${+y+543}`};
+function renderList(){
+  if(!ME)return;
+  const staff=ME.role===ROLE_STAFF;
+  const w=$('#who').value.trim().toLowerCase(),f=$('#stFilter').value;
+  const rows=records.filter(r=>(!w||(r.trainee+' '+r.clientCode+' '+r.owner).toLowerCase().includes(w))&&(!f||(r.review||'รอตรวจ')===f));
+  $('#list').innerHTML=rows.length?rows.map(r=>{
+    const st=r.review||'รอตรวจ',cls=st==='รับรองแล้ว'?'ok':st==='ให้แก้ไข'?'fix':'rev',locked=!staff&&st==='รับรองแล้ว';
+    const acts=staff?'<button data-a="edit">ให้ความเห็น (ฉ)</button><button data-a="print" class="pr">พิมพ์</button><button data-a="del" class="del">ลบ</button>'
+      :locked?'<button data-a="edit">ดู</button><button data-a="print" class="pr">พิมพ์</button>'
+      :'<button data-a="edit">แก้ไข</button><button data-a="print" class="pr">พิมพ์</button><button data-a="del" class="del">ลบ</button>';
+    return `<div class="item" data-id="${esc(r.id)}">
+    <div class="t"><span class="badge">แบบ ${esc(r.formType||'04')}</span> เคสที่ ${esc(r.caseNo||'-')} รหัส ${esc(r.clientCode||'-')}</div>
+    <div class="s">เยี่ยมครั้งที่ ${esc(r.visitNo||'-')} วันที่ ${thDate(r.visitDate)}${staff?' อสพ. '+esc(r.trainee):''} <span class="badge ${cls}">${st}</span>${r.pending?` <span class="badge rev">${r.pendErr?'ส่งไม่สำเร็จ':'รอส่ง'}</span>`:''}</div>${r.pendErr?`<div class="s" style="color:#a32;margin-top:-6px">${esc(r.pendErr)}</div>`:''}
+    <div class="acts">${acts}</div></div>`}).join(''):`<div class="empty">ยังไม่มีรายการ${staff?'':'<br>กด “+ บันทึกการเยี่ยมใหม่” เพื่อเริ่ม'}</div>`;
+}
+$('#who').addEventListener('input',renderList);$('#stFilter').addEventListener('change',renderList);
+$('#list').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const id=b.closest('.item').dataset.id;
+  if(b.dataset.a==='edit')openRecord(id);
+  if(b.dataset.a==='print'){try{const d=await fetchRecord(id);curId=id;showPrint(d,'home')}catch(er){toast(errMsg(er))}}
+  if(b.dataset.a==='del'){
+    const p=DB.pending[id];
+    if(p){
+      if(!confirm(p.isNew?'ลบบันทึกนี้ที่ยังไม่ได้ส่งขึ้นระบบ?':'ทิ้งการแก้ไขที่ยังไม่ได้ส่งของรายการนี้?'))return;
+      delete DB.pending[id];persist();records=mergeList();renderList();updateNet();return;
+    }
+    if(!confirm('ลบบันทึกนี้ถาวร?'))return;
+    try{await api('deleteRecord',id);DB.list=DB.list.filter(r=>r.id!==id);delete DB.recs[id];persist();toast('ลบแล้ว');records=mergeList();renderList()}
+    catch(er){toast(isNet(er)?'ต้องมีสัญญาณอินเทอร์เน็ตจึงจะลบได้':errMsg(er))}
+  }
+});
+$$('.newBtn').forEach(b=>b.onclick=()=>{
+  const t=b.dataset.t;
+  buildForm(t);curId=newId();curKnown=false;clearForm();dirty=false;
+  const raw=store.get('asp04_draft_'+ME.id+'_'+t);
+  if(raw){try{const dr=JSON.parse(raw);if(!dr.id){fill(dr.data);toast('นำแบบร่างที่ยังไม่ได้บันทึกกลับมาแล้ว')}}catch(e){}}
+  $('#traineeIn').value=ME.name;
+  $('#formTitle').textContent='บันทึกใหม่ แบบ '+t;
+  applyRole({});
+  show('formView');go(0);
+});
+async function openRecord(id){
+  try{
+    const d=await fetchRecord(id);
+    curKnown=!(DB.pending[id]&&DB.pending[id].isNew);
+    buildForm(d.formType||'04');curId=id;clearForm();fill(d);dirty=false;
+    $('#formTitle').textContent=`เคสที่ ${d.caseNo||'-'} เยี่ยมครั้งที่ ${d.visitNo||'-'}`;
+    applyRole(d);
+    show('formView');
+    if(ME.role===ROLE_STAFF){
+      const m=$('[data-k=mentorName]');if(m&&!m.value)m.value=ME.name;
+      const dt=$('[data-k=mentorDate]');if(dt&&!dt.value)dt.value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+      $('#formTitle').textContent='ตรวจเคส '+(d.caseNo||'-')+' ('+(d.trainee||'')+')';
+      go(SECTIONS.length-1);
+    }else go(0);
+  }catch(e){toast(errMsg(e))}
+}
+
+/* ---------- บันทึก ---------- */
+async function save(){
+  const d=collect();
+  if(!d.trainee.trim()){toast('กรอกชื่อผู้เข้ารับการอบรม');go(0);$('#traineeIn').focus();return false}
+  if(!d.visitDate){toast('เลือกวันที่เยี่ยม');go(0);return false}
+  const btn=$('#saveBtn');btn.disabled=true;btn.textContent='กำลังบันทึก…';
+  try{
+    d.id=curId;
+    const mode=await submitRecord(d,curKnown);
+    if(mode==='online')curKnown=true;
+    dirty=false;store.del('asp04_draft_'+ME.id+'_'+curType);
+    $('#formTitle').textContent=`เคสที่ ${d.caseNo||'-'} เยี่ยมครั้งที่ ${d.visitNo||'-'}`;
+    records=mergeList();updateNet();
+    toast(mode==='online'?'บันทึกแล้ว':'บันทึกในเครื่องแล้ว จะส่งขึ้นระบบเมื่อมีสัญญาณ');
+    return true;
+  }catch(e){const m=errMsg(e);if(!m.includes('AUTH'))toast(/สิทธิ์|รับรองแล้ว|เฉพาะ/.test(m)?m:'บันทึกไม่สำเร็จ: '+m);return false}
+  finally{btn.disabled=false;btn.textContent=ME&&ME.role===ROLE_STAFF?'บันทึกความเห็น':'บันทึก'}
+}
+$('#saveBtn').onclick=save;
+$('#prevBtn').onclick=()=>go(curStep-1);
+$('#nextBtn').onclick=()=>go(curStep+1);
+$('#backHome').onclick=()=>{if(dirty&&!confirm('มีข้อมูลที่ยังไม่ได้บันทึก ออกจากหน้านี้?'))return;show('home');loadList()};
+$('#printBtn').onclick=async()=>{if(curLocked||await save())showPrint(collect(),'form')};
+
+/* ---------- พิมพ์ ---------- */
+let printBack='home';
+const has=(a,v)=>Array.isArray(a)&&a.includes(v);
+const B=(on,t)=>`<span class="bx"><i class="b${on?' on':''}"></i>${t}</span>`;
+const L=(v,w,left)=>`<span class="ln${left?' lft':''}" style="min-width:${w||'4em'}">${esc(v)}</span>`;
+const dp=iso=>{if(!iso)return['','',''];const[y,m,d]=iso.split('-');return[+d,+m,+y+543]};
+const DL=iso=>{const[d,m,y]=dp(iso);return`${L(d,'1.8em')} / ${L(m,'1.8em')} / ${L(y,'2.8em')}`};
+const tm=t=>t?String(t).replace(':','.'):'';
+const R=(label,html)=>`<tr><th>${label}</th><td colspan="3">${html}</td></tr>`;
+
+const COLS=`<colgroup><col style="width:19%"><col style="width:31%"><col style="width:15%"><col style="width:35%"></colgroup>`;
+const mk=(arr,list)=>list.map(x=>B(has(arr,x),x)).join('');
+const head=(d,f)=>`<tr><td colspan="4" class="hd"><div class="code">แบบ ${f.code}</div><div class="ttl">${f.title}</div><div>เคสที่ ${esc(d.caseNo||'......')} / ${f.total}</div></td></tr>`;
+const blockA=d=>`
+ <tr><td colspan="4" class="sec">ก. ข้อมูลทั่วไป</td></tr>
+ <tr><th>วันที่เยี่ยม</th><td>${DL(d.visitDate)}</td><th>เวลา</th><td>${L(tm(d.timeFrom),'3.2em')} ถึง ${L(tm(d.timeTo),'3.2em')} น.</td></tr>
+ <tr><th>รหัสผู้รับบริการ</th><td>${esc(d.clientCode)}</td><th>การเยี่ยมครั้งที่</th><td>${esc(d.visitNo)}</td></tr>
+ <tr><th>เพศ/อายุ</th><td>${B(d.sex==='ชาย','ชาย')}${B(d.sex==='หญิง','หญิง')}${L(d.age,'2.2em')} ปี</td><th>หมู่ที่</th><td>${esc(d.village)}</td></tr>
+ <tr><th>ผู้ดูแลหลัก</th><td>${esc(d.caregiver)}</td><th>ความสัมพันธ์</th><td>${esc(d.relation)}</td></tr>
+ ${R('สิทธิการรักษา',mk(d.rights,['บัตรทอง','ปกส.','ข้าราชการ','อื่น ๆ'])+(d.rightsOther?L(d.rightsOther,'5em',1):''))}
+ ${R('ผู้ร่วมเยี่ยม',mk(d.companions,['อาจารย์พี่เลี้ยง','อสม.','CG','อื่น ๆ'])+(d.companionsOther?L(d.companionsOther,'5em',1):''))}
+ ${R('การยินยอม (PDPA)',mk(d.pdpa,['วาจา','ลายลักษณ์อักษร (กรณีถ่ายภาพ)']))}`;
+const blockDEF=(d,tt)=>{const co=x=>has(d.coord,x);return `
+ <tr><td colspan="4" class="sec">${tt||'ง. การประสานงาน/ส่งต่อ/นัดติดตาม'}</td></tr>
+ <tr><td colspan="4">${B(co('ไม่ต้องส่งต่อ ติดตามตามแผน'),'ไม่ต้องส่งต่อ ติดตามตามแผน')}${B(co('รายงานอาจารย์พี่เลี้ยง'),'รายงานอาจารย์พี่เลี้ยง')}${B(co('ปรึกษาทางไกล (Tele-consult)'),'ปรึกษาทางไกล (Tele-consult)')}<br>${B(co('ส่งต่อ รพ.สต./รพ.'),'ส่งต่อ รพ.สต./รพ. (ระบุเหตุผล)')}${L(d.referReason,'14em',1)}<br>นัดเยี่ยมครั้งต่อไปวันที่ ${DL(d.nextVisit)}</td></tr>
+ <tr><td colspan="4" class="sec">จ. สรุปปัญหาสำคัญและการเรียนรู้</td></tr>
+ <tr><th>ปัญหาสำคัญของเคส</th><td colspan="3" class="txt">${nl(d.problem)}</td></tr>
+ <tr><th>สิ่งที่ได้เรียนรู้</th><td colspan="3" class="txt">${nl(d.learned)}</td></tr>
+ <tr><th>สิ่งที่ต้องพัฒนาต่อ</th><td colspan="3" class="txt">${nl(d.develop)}</td></tr>
+ <tr><td colspan="4" class="sec">ฉ. ความเห็นของอาจารย์พี่เลี้ยง</td></tr>
+ <tr><td colspan="4">${B((d.opinion||'').startsWith('บันทึกครบ'),'บันทึกครบถ้วนถูกต้อง นับเป็นเคสที่สมบูรณ์')}<br>${B(d.opinion==='ให้แก้ไข/เพิ่มเติม','ให้แก้ไข/เพิ่มเติม')}${L(d.opinionFix,'16em',1)}<br>ข้อเสนอแนะ ${nl(d.suggest)||L('','24em')}</td></tr>`};
+const sigTable=d=>`<table class="t sig" style="border-top:0"><tr>
+  <td style="width:50%">ลงชื่อ ${L('','12em')}<br>( ${L(d.mentorName,'12em')} )<br><b>อาจารย์พี่เลี้ยง</b><br>วันที่ ${DL(d.mentorDate)}</td>
+  <td style="width:50%">ลงชื่อ ${L('','12em')}<br>( ${L(d.trainee,'12em')} )<br><b>ผู้เข้ารับการอบรม</b><br>วันที่ ${DL(d.traineeDate)}</td>
+ </tr></table>`;
+
+function p04_1(d){
+ const g=d.adlGroup||'';
+ return `<div class="page"><table class="t">${COLS}${head(d,FORMS['04'])}${blockA(d)}
+ <tr><td colspan="4" class="sec">ข. การประเมินภาวะสุขภาพ</td></tr>
+ ${R('โรค/สาเหตุพึ่งพิง',nl(d.cause)||'&nbsp;')}
+ ${R('Barthel ADL',`คะแนน ADL ${L(d.adlScore,'3em')} / 20<br>${B(g.startsWith('กลุ่มที่ 1'),'กลุ่มที่ 1 ติดสังคม (12–20)')}${B(g.startsWith('กลุ่มที่ 2'),'กลุ่มที่ 2 ติดบ้าน (5–11)')}<br>${B(g.startsWith('กลุ่มที่ 3'),'กลุ่มที่ 3 ติดเตียง (0–4)')}`)}
+ ${R('สัญญาณชีพ',`BP ${L(d.bpS,'2.4em')}/${L(d.bpD,'2.4em')} mmHg &nbsp;PR ${L(d.pr,'2.4em')} /min &nbsp;RR ${L(d.rr,'2.4em')} /min &nbsp;BT ${L(d.bt,'2.4em')} °C<br>SpO₂ ${L(d.spo2,'2.4em')} %<br>การแปลผล ${B(d.vitalsResult==='ปกติ','ปกติ')}${B((d.vitalsResult||'').startsWith('ผิดปกติ'),'ผิดปกติ (รายงานอาจารย์พี่เลี้ยง) ระบุ')}<br>${L(d.vitalsNote,'16em',1)}`)}
+ ${R('แผลกดทับ',['ไม่พบ','ระยะ 1','ระยะ 2','ระยะ 3','ระยะ 4'].map(x=>B(d.ulcer===x,x)).join('')+'<br>'+B(d.ulcer==='ประเมินระยะไม่ได้','ประเมินระยะไม่ได้')+B(d.ulcer==='DTI','DTI')+`<br>ตำแหน่ง ${L(d.ulcerSite,'7em',1)} ขนาด ${L(d.ulcerW,'2.5em')} × ${L(d.ulcerL,'2.5em')} ซม. ลักษณะ ${L(d.ulcerDesc,'7em',1)}`)}
+ ${R('ความเสี่ยงพลัดตกหกล้ม',`เครื่องมือ ${B(!!d.tug,'TUG')}${L(d.tug,'3em')} วินาที ${B(!!d.frat,'Thai FRAT')}${L(d.frat,'3em')} คะแนน<br>ผลลัพธ์ ${B(d.fallResult==='เสี่ยงต่ำ','เสี่ยงต่ำ')}${B(d.fallResult==='เสี่ยงสูง','เสี่ยงสูง')}<br>จุดเสี่ยงในบ้าน ${['ห้องน้ำ','บันได','พื้นลื่น/ต่างระดับ','แสงสว่างไม่พอ'].map(x=>B(has(d.fallRisks,x),x)).join('')}<br>${B(has(d.fallRisks,'อื่น ๆ'),'อื่น ๆ')}${L(d.fallRiskOther,'8em',1)}`)}
+ </table></div>`;
+}
+function p04_2(d){
+ return `<div class="page"><table class="t">${COLS}
+ ${R('โภชนาการ/ขับถ่าย',B(d.nutrition==='ปกติ','ปกติ')+'<br>'+B(d.nutrition==='มีปัญหา','มีปัญหา ระบุ')+L(d.nutritionNote,'12em',1))}
+ ${R('สภาพแวดล้อมในบ้าน',B(d.env==='ปลอดภัย เหมาะสม','ปลอดภัย เหมาะสม')+'<br>'+B(d.env==='ต้องปรับปรุง','ต้องปรับปรุง ระบุ')+L(d.envNote,'12em',1))}
+ ${R('ภาระผู้ดูแล',`เครื่องมือ ${B(!!d.st5,'ST-5')}${L(d.st5,'2.5em')} / 15 ${B(!!d.burdenOther,'อื่น ๆ')}${L(d.burdenOther,'5em',1)}<br>ผลลัพธ์ ${B(d.burden==='ปกติ','ปกติ')}${B(d.burden==='เครียดปานกลาง','เครียดปานกลาง')}<br>${B((d.burden||'').startsWith('เครียดมาก'),'เครียดมาก/ภาวะหมดไฟ (รายงานอาจารย์พี่เลี้ยง)')}`)}
+ <tr><td colspan="4" class="sec">ค. กิจกรรมการดูแลที่ปฏิบัติในการเยี่ยมครั้งนี้</td></tr>
+ <tr><td colspan="4">${mk(d.acts,['ประเมิน ADL','จัดท่า/พลิกตะแคงตัว','ROM Exercise','ทำแผลพื้นฐานตามแผนการดูแล','ทบทวนการใช้ยา'])}<br>${B(has(d.acts,'สอน/สาธิตผู้ดูแล'),'สอน/สาธิตผู้ดูแล เรื่อง')}${L(d.actTeach,'14em',1)}<br>${B(has(d.acts,'แนะนำการปรับสภาพบ้าน'),'แนะนำการปรับสภาพบ้าน')}${B(has(d.acts,'อื่น ๆ'),'อื่น ๆ')}${L(d.actOther,'12em',1)}</td></tr>
+ ${blockDEF(d)}
+ </table>${sigTable(d)}</div>`;
+}
+function p05_1(d){
+ return `<div class="page"><table class="t">${COLS}${head(d,FORMS['05'])}${blockA(d)}
+ <tr><td colspan="4" class="sec">ข. การประเมินภาวะสุขภาพ</td></tr>
+ ${R('โรค/ภาวะ',mk(d.dz,['เบาหวาน (DM)','ความดันโลหิตสูง (HT)','ไตเรื้อรัง (CKD)'])+'<br>'+B(has(d.dz,'หลอดเลือดสมอง/หัวใจ'),'หลอดเลือดสมอง/หัวใจ')+'<br>'+B(has(d.dz,'กลุ่มเสี่ยง DM/HT'),'กลุ่มเสี่ยง DM/HT')+B(has(d.dz,'อื่น ๆ'),'อื่น ๆ')+L(d.dzOther,'6em',1)+` ระยะเวลาที่ป่วย ${L(d.dzYears,'2.5em')} ปี`)}
+ ${R('ผลการตรวจวันนี้',`DTX ${L(d.dtx,'3em')} mg/dL ${B(d.dtxType==='งดอาหาร ≥ 8 ชม.','งดอาหาร ≥ 8 ชม.')}${B(d.dtxType==='หลังอาหาร 2 ชม.','หลังอาหาร 2 ชม.')}${B(d.dtxType==='สุ่ม','สุ่ม')}<br>เวลา ${L(tm(d.dtxTime),'3.2em')} น.<br>BP ${L(d.bpS,'2.4em')}/${L(d.bpD,'2.4em')} mmHg &nbsp;PR ${L(d.pr,'2.4em')} /min &nbsp;น้ำหนัก ${L(d.weight,'2.8em')} กก. &nbsp;ส่วนสูง ${L(d.height,'2.8em')} ซม.<br>BMI ${L(d.bmi,'2.8em')} กก./ม.² &nbsp;รอบเอว ${L(d.waist,'2.8em')} ซม.`)}
+ ${R('ปิงปอง 7 สี',['ขาว (ปกติ)','เขียวอ่อน (เสี่ยง)','เขียวเข้ม (ป่วย ควบคุมได้)'].map(x=>B(d.pp===x,x)).join('')+'<br>'+['เหลือง (ระดับ 1)','ส้ม (ระดับ 2)','แดง (ระดับ 3 – รายงานทันที)'].map(x=>B(d.pp===x,x)).join('')+'<br>'+B(d.pp==='ดำ (มีภาวะแทรกซ้อน)','ดำ (มีภาวะแทรกซ้อน)'))}
+ ${R('ภาวะแทรกซ้อน',mk(d.comp,['ไม่พบ','อาการน้ำตาลต่ำ','อาการน้ำตาลสูง','อาการ F.A.S.T.'])+'<br>'+mk(d.comp,['แผล/ชาที่เท้า','บวม/หอบ (ภาวะน้ำเกิน)','ตามัว'])+B(has(d.comp,'อื่น ๆ'),'อื่น ๆ')+L(d.compOther,'6em',1))}
+ ${R('การใช้ยา',`${B(has(d.med,'ใช้ยาสม่ำเสมอ'),'ใช้ยาสม่ำเสมอ')}${B(has(d.med,'ลืม/ขาดยา'),'ลืม/ขาดยา')}${L(d.medMissDays,'2.5em')} วัน เหตุผล ${L(d.medMissReason,'8em',1)}<br>${B(has(d.med,'มีอาการข้างเคียง'),'มีอาการข้างเคียง')}${L(d.medSide,'10em',1)}<br>ยาที่ใช้ ${nl(d.medList)||L('','20em')}<br>ยาสมุนไพร/ผลิตภัณฑ์เสริมอาหาร ${B(d.herb==='ไม่มี','ไม่มี')}${B(d.herb==='มี','มี ระบุ')}${L(d.herbNote,'8em',1)}`)}
+ </table></div>`;
+}
+function p05_2(d){
+ return `<div class="page"><table class="t">${COLS}
+ ${R('พฤติกรรมสุขภาพ 3อ. 2ส.','ปัญหาที่พบ '+mk(d.beh,['อาหาร','ออกกำลังกาย','อารมณ์','สูบบุหรี่','ดื่มสุรา'])+'<br>'+B(has(d.beh,'ไม่พบ'),'ไม่พบ'))}
+ <tr><td colspan="4" class="sec">ค. การดูแลและการสนับสนุนการปรับเปลี่ยนพฤติกรรม</td></tr>
+ <tr><th>คำแนะนำที่ให้</th><td colspan="3" class="txt">${nl(d.advice)}</td></tr>
+ <tr><th>เป้าหมายร่วม</th><td colspan="3" class="txt">${nl(d.goal)}</td></tr>
+ ${blockDEF(d)}
+ </table>${sigTable(d)}</div>`;
+}
+function p06_1(d){
+ return `<div class="page"><table class="t">${COLS}${head(d,FORMS['06'])}${blockA(d)}
+ <tr><td colspan="4" class="sec">ข. การประเมินภาวะสุขภาพ</td></tr>
+ ${R('ประเภทเคส',mk(d.ctype,['หญิงตั้งครรภ์ (ANC)','มารดาหลังคลอด','เด็ก 0–5 ปี (WCC)'])+'<br>'+mk(d.ctype,['เคสซับซ้อน','มารดาวัยรุ่น','มารดาใช้สารเสพติด','เด็กพัฒนาการล่าช้า'])+'<br>'+B(has(d.ctype,'อื่น ๆ'),'อื่น ๆ')+L(d.ctypeOther,'8em',1))}
+ ${R('กรณีหญิงตั้งครรภ์',`GA ${L(d.ancGA,'2.4em')} สัปดาห์ G ${L(d.ancG,'1.8em')} P ${L(d.ancP,'1.8em')} A ${L(d.ancA,'1.8em')} L ${L(d.ancL,'1.8em')} BP ${L(d.ancBpS,'2.4em')}/${L(d.ancBpD,'2.4em')} mmHg<br>น้ำหนัก ${L(d.ancW,'3em')} กก.<br>ฝากครรภ์ครั้งแรกเมื่อ GA ${L(d.ancFirstGA,'2.4em')} สัปดาห์ (${B(has(d.ancEarly,'≤ 12 สัปดาห์'),'≤ 12 สัปดาห์')})<br>ฝากครรภ์แล้ว ${L(d.ancVisits,'2.4em')} ครั้ง (${B(has(d.ancOnTime,'มาตามนัดต่อเนื่อง'),'มาตามนัดต่อเนื่อง')})`)}
+ ${R('กรณีมารดาหลังคลอด',`หลังคลอด ${L(d.pncDays,'2.4em')} วัน การดูแลหลังคลอดครั้งที่ ${L(d.pncVisit,'2em')} / 3<br>${B(d.pncType==='คลอดปกติ','คลอดปกติ')}${B(d.pncType==='ผ่าตัดคลอด','ผ่าตัดคลอด')}<br>การคัดกรองซึมเศร้า 2Q ${B(d.dep2q==='ปกติ','ปกติ')}${B((d.dep2q||'').startsWith('ผิดปกติ'),'ผิดปกติ (รายงานอาจารย์พี่เลี้ยง)')}`)}
+ ${R('กรณีเด็ก/ทารก',`อายุ ${L(d.cAge,'2.4em')} เดือน น้ำหนัก ${L(d.cW,'2.8em')} กก. ส่วนสูง/ความยาว ${L(d.cH,'2.8em')} ซม.<br>การเจริญเติบโต ${B(d.growth==='ตามเกณฑ์','ตามเกณฑ์')}${B(d.growth==='ไม่ตามเกณฑ์','ไม่ตามเกณฑ์')}<br>พัฒนาการตาม DSPM ${B(d.dspm==='สมวัย','สมวัย')}${B(d.dspm==='สงสัยล่าช้า','สงสัยล่าช้า')} ด้าน ${mk(d.dspmAreas,['GM','FM','RL','EL','PS (ส่งต่อ)'])}<br>วัคซีน ${B(d.vaccine==='ครบตามวัย','ครบตามวัย')}${B(d.vaccine==='ไม่ครบ','ไม่ครบ ระบุ')}${L(d.vaccineNote,'8em',1)}`)}
+ </table></div>`;
+}
+function p06_2(d){
+ return `<div class="page"><table class="t">${COLS}
+ ${R('สัญญาณอันตราย','มารดา '+mk(d.dgMom,['ไม่พบ','ปวดศีรษะรุนแรง/ตาพร่า','บวมมาก','เลือดออก','ลูกดิ้นน้อยลง','ไข้'])+B(has(d.dgMom,'ซึมเศร้า'),'ซึมเศร้า')+'<br>ทารก '+mk(d.dgBaby,['ไม่พบ','ตัวเหลือง','ดูดนมไม่ดี','ไข้/ตัวเย็น','หายใจเร็ว','สะดืออักเสบ']))}
+ ${R('นมแม่/โภชนาการ',mk(d.feed,['นมแม่อย่างเดียว','นมแม่ร่วมกับนมผสม','นมผสม','อาหารตามวัย'])+'<br>ปัญหา '+L(d.feedNote,'18em',1))}
+ ${R('สภาพแวดล้อมในบ้าน','ความปลอดภัย '+B(d.envSafe==='เหมาะสม','เหมาะสม')+B(d.envSafe==='ปรับปรุง','ปรับปรุง')+' ความสะอาด '+B(d.envClean==='เหมาะสม','เหมาะสม')+B(d.envClean==='ปรับปรุง','ปรับปรุง')+'<br>การกระตุ้นพัฒนาการ '+B(d.envStim==='เหมาะสม','เหมาะสม')+B(d.envStim==='ปรับปรุง','ปรับปรุง'))}
+ <tr><td colspan="4" class="sec">ค. กิจกรรมการดูแลที่ปฏิบัติในการเยี่ยมครั้งนี้</td></tr>
+ <tr><td colspan="4">${B(has(d.acts,'ตรวจสอบสมุดสีชมพู'),'ตรวจสอบสมุดสีชมพู')}${B(has(d.acts,'ให้คำแนะนำการดูแลตนเองขณะตั้งครรภ์/หลังคลอด'),'ให้คำแนะนำการดูแลตนเองขณะตั้งครรภ์/หลังคลอด')}<br>${B(has(d.acts,'สอนท่าอุ้มให้นม/การบีบเก็บน้ำนม'),'สอนท่าอุ้มให้นม/การบีบเก็บน้ำนม')}<br>${B(has(d.acts,'สอนการกระตุ้นพัฒนาการตามคู่มือ DSPM'),'สอนการกระตุ้นพัฒนาการตามคู่มือ DSPM')}${B(has(d.acts,'แนะนำนัดฝากครรภ์/วัคซีน'),'แนะนำนัดฝากครรภ์/วัคซีน')}${B(has(d.acts,'อื่น ๆ'),'อื่น ๆ')}${L(d.actOther,'8em',1)}</td></tr>
+ ${blockDEF(d)}
+ </table>${sigTable(d)}</div>`;
+}
+function p07_1(d){
+ return `<div class="page"><table class="t">${COLS}${head(d,FORMS['07'])}${blockA(d)}
+ <tr><td colspan="4" class="sec">ข. การประเมินภาวะสุขภาพ</td></tr>
+ ${R('ประเภทเคส',B(has(d.ctype,'จิตเวชกลุ่มสีเขียว (อาการคงที่)'),'จิตเวชกลุ่มสีเขียว (อาการคงที่)')+B(has(d.ctype,'จิตเวชกลุ่มสีเหลือง (ติดตามใกล้ชิด)'),'จิตเวชกลุ่มสีเหลือง (ติดตามใกล้ชิด)')+'<br>'+B(has(d.ctype,'ผู้สูงอายุที่อยู่บ้านเพียงลำพัง'),'ผู้สูงอายุที่อยู่บ้านเพียงลำพัง')+B(has(d.ctype,'ผู้ผ่านการบำบัดยาเสพติด'),'ผู้ผ่านการบำบัดยาเสพติด'))}
+ ${R('ข้อมูลพื้นฐาน',`การวินิจฉัย (จากเวชระเบียน ถ้ามี) ${L(d.diag,'12em',1)}<br>จำหน่ายจาก รพ. เมื่อ ${DL(d.dischargeDate)}<br>ประวัติการรักษา/การขาดนัด ${L(d.hxMiss,'14em',1)}`)}
+ ${R('ผลการคัดกรอง',`2Q ${L(d.q2,'2em')} / 2 ${B(d.q2res==='ปกติ','ปกติ')}${B(d.q2res==='ผิดปกติ','ผิดปกติ')} &nbsp;9Q ${L(d.q9,'2.4em')} / 27 &nbsp;ST-5 ${L(d.st5,'2.4em')} / 15<br>ASSIST สารหลัก ${L(d.assistSub,'6em',1)} คะแนน ${L(d.assistScore,'2.4em')} ความเสี่ยง ${B(d.assistRisk==='ต่ำ','ต่ำ')}${B(d.assistRisk==='ปานกลาง','ปานกลาง')}${B(d.assistRisk==='สูง','สูง')}<br>การแปลผลโดยรวม ${L(d.interp,'16em',1)}`)}
+ ${R('การสังเกตอาการ',`อารมณ์<br>${B(d.mood==='ปกติ','ปกติ')}${B(d.mood==='ซึมเศร้า','ซึมเศร้า')}${B(d.mood==='หงุดหงิด','หงุดหงิด')} &nbsp;พฤติกรรม ${B(d.behav==='ปกติ','ปกติ')}${B(d.behav==='แยกตัว','แยกตัว')}${B(d.behav==='ก้าวร้าว','ก้าวร้าว')}<br>การรับรู้ ${B(d.percep==='ปกติ','ปกติ')}${B(d.percep==='หูแว่ว/ประสาทหลอน','หูแว่ว/ประสาทหลอน')} &nbsp;การนอน ${B(d.sleep==='ปกติ','ปกติ')}${B(d.sleep==='ผิดปกติ','ผิดปกติ')}<br>อาการข้างเคียงจากยา ${B(d.sideEff==='ไม่มี','ไม่มี')}${B(d.sideEff==='มี','มี')}${L(d.sideNote,'8em',1)}`)}
+ ${R('การติดตามการกินยา',`${B(d.adh==='กินยาสม่ำเสมอ','กินยาสม่ำเสมอ')}${B(d.adh==='ขาดยา','ขาดยา')}${L(d.missDays,'2.4em')} วัน เหตุผล ${L(d.missReason,'8em',1)}<br>ผู้ดูแลยา ${B(d.keeper==='ตนเอง','ตนเอง')}${B(d.keeper==='ญาติ','ญาติ')}<br>ยาที่ใช้ ${nl(d.meds)||L('','20em')}`)}
+ </table></div>`;
+}
+function p07_2(d){
+ return `<div class="page"><table class="t">${COLS}
+ ${R('ความเสี่ยงทำร้าย',B(d.selfharm==='ไม่มี','ไม่มี')+B(d.selfharm==='มีความคิด','มีความคิด')+B(d.selfharm==='มีแผนการ/เคยพยายาม','มีแผนการ/เคยพยายาม')+' → รายงานอาจารย์พี่เลี้ยงทันที (แผนภาพที่ 3)')}
+ <tr><td colspan="4" class="sec">ค. กิจกรรมการดูแลที่ปฏิบัติในการเยี่ยมครั้งนี้</td></tr>
+ ${R('การให้ PFA (Look–Listen–Link)',`Look ${L(d.pfaLook,'9em',1)} Listen ${L(d.pfaListen,'9em',1)}<br>Link ${L(d.pfaLink,'12em',1)}`)}
+ <tr><th>การลดการตีตรา</th><td colspan="3" class="txt">${nl(d.stigma)}</td></tr>
+ ${blockDEF(d,'ง. การประสานงาน/รายงาน/นัดติดตาม (อาจารย์พี่เลี้ยง ผู้นำชุมชน อปท. ตามกรณี)')}
+ </table>${sigTable(d)}</div>`;
+}
+const renderSheets=d=>({'07':[p07_1,p07_2],'06':[p06_1,p06_2],'05':[p05_1,p05_2]}[d.formType]||[p04_1,p04_2]).map(f=>f(d)).join('');
+function fit(){const s=$('#sheets');const w=210*3.7795;s.style.zoom=Math.min(1,(window.innerWidth-12)/w)}
+function showPrint(d,back){
+  printBack=back;
+  $('#sheets').innerHTML=renderSheets(d);
+  show('printView');fit();
+}
+$('#backForm').onclick=()=>{show(printBack==='form'?'formView':'home');if(printBack==='home')loadList()};
+$('#doPrint').onclick=()=>window.print();
+window.addEventListener('resize',fit);
+window.addEventListener('beforeprint',()=>{$('#sheets').style.zoom=1});
+window.addEventListener('afterprint',fit);
+
+/* ---------- ภาคผนวก: เครื่องมือประเมิน ---------- */
+const lvl=(level,title,text,extra)=>({level,title,text:text||'',extra:extra||''});
+const resHtml=r=>`<div class="rbox ${r.level}"><div class="rt">${r.title}</div>${r.text?`<div>${r.text}</div>`:''}${r.extra||''}</div>`;
+const SELF_HARM_ALERT=`<div class="rbox alert" style="margin-top:10px">ข้อ 9 มีคะแนน = มีความคิดทำร้ายตัวเอง → รายงานอาจารย์พี่เลี้ยงทันที (แผนภาพที่ 3) ไม่ทิ้งผู้รับบริการไว้ตามลำพัง และนำสิ่งที่อาจใช้ทำร้ายตัวเองออกห่างตัว สายด่วนสุขภาพจิต 1323</div>`;
+
+/* ฟังก์ชันแปลผล (แยกไว้ให้ทดสอบได้) */
+const R_BARTHEL=t=>t>=12?lvl('ok','กลุ่มที่ 1 ติดสังคม (12–20)','ช่วยเหลือตัวเองได้ ทำกิจวัตรประจำวันได้'):t>=5?lvl('warn','กลุ่มที่ 2 ติดบ้าน (5–11)','ช่วยเหลือตัวเองได้บ้าง ต้องมีผู้ช่วย'):lvl('bad','กลุ่มที่ 3 ติดเตียง (0–4)','ต้องพึ่งพาผู้อื่นเกือบทั้งหมด');
+const R_2Q=t=>t>=1?lvl('warn','ผิดปกติ (2Q = '+t+')','มีอาการเข้าข่ายซึมเศร้า ต้องประเมินต่อด้วย 9Q',`<button class="btn" data-open="q9" style="margin-top:10px">ทำแบบประเมิน 9Q ต่อ</button>`):lvl('ok','ปกติ (2Q = 0)','ไม่มีอาการเข้าข่ายซึมเศร้า');
+const R_9Q=(t,i9)=>{
+  const r=t>=19?lvl('bad','คะแนน '+t+'/27 อาการระดับรุนแรง','รายงานอาจารย์พี่เลี้ยงเพื่อวางแผนส่งต่อ'):t>=13?lvl('warn','คะแนน '+t+'/27 อาการระดับปานกลาง','รายงานอาจารย์พี่เลี้ยงเพื่อวางแผนดูแลและส่งต่อ'):t>=7?lvl('warn','คะแนน '+t+'/27 อาการระดับน้อย','ให้คำปรึกษา ติดตามอาการต่อเนื่อง'):lvl('ok','คะแนน '+t+'/27 ไม่มีอาการหรือน้อยมาก','ให้ความรู้และส่งเสริมสุขภาพจิต');
+  if(i9>0)r.extra=SELF_HARM_ALERT;
+  return r;
+};
+const stBurden=t=>t>=8?'เครียดมาก/ภาวะหมดไฟ (รายงานอาจารย์พี่เลี้ยง)':t>=5?'เครียดปานกลาง':'ปกติ';
+const R_ST5=t=>t>=10?lvl('bad','คะแนน '+t+'/15 เครียดมากที่สุด','รายงานอาจารย์พี่เลี้ยงและวางแผนส่งต่อ'):t>=8?lvl('bad','คะแนน '+t+'/15 เครียดมาก','รายงานอาจารย์พี่เลี้ยง'):t>=5?lvl('warn','คะแนน '+t+'/15 เครียดปานกลาง','แนะนำการผ่อนคลาย ติดตามต่อเนื่อง'):lvl('ok','คะแนน '+t+'/15 เครียดน้อย','ส่งเสริมการดูแลสุขภาพจิตทั่วไป');
+const ASUB=['ผลิตภัณฑ์ยาสูบ (บุหรี่ ยาเส้น ฯลฯ)','เครื่องดื่มแอลกอฮอล์','กัญชา','โคเคน','สารกลุ่มแอมเฟตามีน (ยาบ้า ไอซ์ ฯลฯ)','สารระเหย','ยานอนหลับ/ยากล่อมประสาท','สารหลอนประสาท','สารกลุ่มฝิ่น (เฮโรอีน ฯลฯ)','อื่น ๆ'];
+const assistRisk=(sub,t)=>t>=27?'สูง':t>=(sub===1?11:4)?'ปานกลาง':'ต่ำ';
+const R_TUG=s=>s>=12?lvl('warn',s.toFixed(1)+' วินาที เสี่ยงต่อการหกล้ม','เวลา ≥ 12 วินาที ถือว่าเสี่ยงต่อการหกล้ม ควรประเมินเพิ่ม (เช่น Thai FRAT) และแนะนำการป้องกัน'):lvl('ok',s.toFixed(1)+' วินาที ไม่เกินเกณฑ์','เวลา < 12 วินาที ความเสี่ยงต่ำจากการทดสอบนี้');
+
+/* ตัวช่วยแบบเลือกคำตอบ */
+function itemsRender(T){return (T.intro?`<div class="note">${T.intro}</div>`:'')+T.items.map((it,i)=>`<div class="qb"><div class="qt">${i+1}. ${it.q}</div>${it.o.map(([l,s])=>`<label class="opt"><input type="radio" name="q${i}" data-s="${s}"><span>${l}</span><em class="sc">${s}</em></label>`).join('')}</div>`).join('')+'<div id="toolRes"></div>'}
+function itemsRead(T){const sc=[];T.items.forEach((it,i)=>{const c=$(`#toolBody input[name="q${i}"]:checked`);sc.push(c?+c.dataset.s:null)});const a=sc.filter(x=>x!==null);return{sc,n:a.length,N:T.items.length,t:a.reduce((x,y)=>x+y,0)}}
+const mkItems=d=>Object.assign({
+  render(){return itemsRender(this)},
+  calc(){const a=itemsRead(this),done=a.n===a.N,r=this.res(a);
+    return{short:`${a.t}/${this.max}`+(done?'':` (ตอบ ${a.n}/${a.N})`),
+      html:resHtml(done?r:lvl('info',`ตอบแล้ว ${a.n} จาก ${a.N} ข้อ`,`คะแนนรวมตอนนี้ ${a.t}/${this.max}`)),
+      vals:done?this.apply(a.t,a):null}}
+},d);
+const LIK3=[['ไม่มีเลย',0],['เป็นบางวัน (1–7 วัน)',1],['เป็นบ่อย (> 7 วัน)',2],['เป็นทุกวัน',3]];
+const STO=[['แทบไม่มี',0],['เป็นบางครั้ง',1],['บ่อยครั้ง',2],['เป็นประจำ',3]];
+
+const TOOLS={};
+TOOLS.barthel=mkItems({name:'Barthel ADL',desc:'ประเมินกิจวัตรประจำวัน 10 ข้อ เต็ม 20 คะแนน แบ่งกลุ่มติดสังคม/ติดบ้าน/ติดเตียง',max:20,
+ intro:'เลือกคำตอบที่ตรงกับสิ่งที่ผู้รับบริการทำได้จริงในช่วง 1–2 สัปดาห์ที่ผ่านมา (ข้อความย่อจากแบบประเมินมาตรฐาน)',
+ items:[
+  {q:'รับประทานอาหาร (Feeding)',o:[['ไม่สามารถตักอาหารเข้าปากเองได้ ต้องมีคนป้อน',0],['ตักอาหารเองได้ แต่ต้องมีคนช่วยบางส่วน เช่น ตัดเป็นชิ้นเล็กไว้ให้',1],['ตักอาหารและทานเองได้เรียบร้อยตลอดมื้อ',2]]},
+  {q:'ล้างหน้า หวีผม แปรงฟัน โกนหนวด (Grooming)',o:[['ต้องมีคนช่วย',0],['ทำได้เอง (รวมถึงทำได้เองเมื่อมีคนเตรียมอุปกรณ์ไว้ให้)',1]]},
+  {q:'ลุกจากที่นอนหรือเตียงไปนั่งเก้าอี้ (Transfer)',o:[['ไม่สามารถนั่งได้ (ทรงตัวไม่ได้) หรือต้องใช้ 2 คนช่วยยกขึ้น',0],['ต้องการความช่วยเหลืออย่างมาก เช่น ใช้ 1 คนที่แข็งแรง/มีทักษะ หรือ 2 คนพยุงจึงจะนั่งได้',1],['ต้องการความช่วยเหลือบ้าง เช่น พยุงเล็กน้อย หรือต้องมีคนช่วยเตือน/ดูแลเพื่อความปลอดภัย',2],['ทำได้เอง',3]]},
+  {q:'การใช้ห้องน้ำ (Toilet use)',o:[['ช่วยตัวเองไม่ได้',0],['ทำได้บ้าง แต่ต้องมีคนช่วยบางส่วน',1],['ช่วยตัวเองได้ดี (ขึ้นนั่ง ลงจากโถ ทำความสะอาด ถอดใส่เสื้อผ้าได้เอง)',2]]},
+  {q:'การเคลื่อนที่ภายในบ้าน (Mobility)',o:[['เคลื่อนที่ไปไหนไม่ได้',0],['ใช้รถเข็นเคลื่อนที่ได้เอง ไม่ต้องมีคนช่วยเข็น',1],['เดินหรือเคลื่อนที่ได้ โดยต้องมีคนช่วยพยุงหรือช่วยเหลือ',2],['เดินหรือเคลื่อนที่ได้เอง (อาจใช้อุปกรณ์ช่วยเดิน)',3]]},
+  {q:'การสวมใส่เสื้อผ้า (Dressing)',o:[['ต้องมีคนสวมใส่ให้ ช่วยตัวเองไม่ได้หรือได้น้อย',0],['ช่วยตัวเองได้ประมาณร้อยละ 50 ที่เหลือต้องมีคนช่วย',1],['ช่วยตัวเองได้ดี (รวมติดกระดุม รูดซิป หรือใช้เสื้อผ้าที่ดัดแปลงแล้ว)',2]]},
+  {q:'การขึ้นลงบันได 1 ชั้น (Stairs)',o:[['ไม่สามารถทำได้',0],['ต้องการคนช่วยเหลือ',1],['ขึ้นลงเองได้ (ใช้อุปกรณ์ช่วยเดินได้)',2]]},
+  {q:'การอาบน้ำ (Bathing)',o:[['ต้องมีคนช่วยหรือทำให้',0],['อาบน้ำได้เอง',1]]},
+  {q:'การกลั้นปัสสาวะ ในช่วง 1 สัปดาห์ที่ผ่านมา (Bladder)',o:[['กลั้นไม่ได้ หรือใส่สายสวนและไม่สามารถดูแลเองได้',0],['กลั้นไม่ได้เป็นบางครั้ง (ไม่เกิน 1 ครั้งต่อวัน)',1],['กลั้นได้เป็นปกติ',2]]},
+  {q:'การกลั้นอุจจาระ ในช่วง 1 สัปดาห์ที่ผ่านมา (Bowels)',o:[['กลั้นไม่ได้ หรือต้องสวนอุจจาระอยู่เสมอ',0],['กลั้นไม่ได้เป็นบางครั้ง (ไม่เกิน 1 ครั้งต่อสัปดาห์)',1],['กลั้นได้เป็นปกติ',2]]}
+ ],
+ res:a=>R_BARTHEL(a.t),
+ apply:t=>({adlScore:String(t)})
+});
+TOOLS.q2=mkItems({name:'2Q (คัดกรองซึมเศร้า)',desc:'2 ข้อ ถ้าตอบ “มี” ข้อใดข้อหนึ่ง ให้ทำ 9Q ต่อ',max:2,
+ intro:'ในช่วง 2 สัปดาห์ที่ผ่านมา รวมวันนี้',
+ items:[
+  {q:'ท่านรู้สึกหดหู่ เศร้า หรือท้อแท้สิ้นหวัง หรือไม่',o:[['ไม่มี',0],['มี',1]]},
+  {q:'ท่านรู้สึกเบื่อ ทำอะไรก็ไม่เพลิดเพลิน หรือไม่',o:[['ไม่มี',0],['มี',1]]}
+ ],
+ res:a=>R_2Q(a.t),
+ apply:t=>({q2:String(t),q2res:t>=1?'ผิดปกติ':'ปกติ'})
+});
+TOOLS.q9=mkItems({name:'9Q (ประเมินโรคซึมเศร้า)',desc:'9 ข้อ เต็ม 27 คะแนน ใช้ต่อเมื่อ 2Q ผิดปกติ',max:27,
+ intro:'ในช่วง 2 สัปดาห์ที่ผ่านมา รวมวันนี้ ท่านมีอาการเหล่านี้บ่อยแค่ไหน',
+ items:[
+  {q:'เบื่อ ไม่สนใจอยากทำอะไร',o:LIK3},
+  {q:'ไม่สบายใจ ซึมเศร้า ท้อแท้',o:LIK3},
+  {q:'หลับยาก หรือหลับ ๆ ตื่น ๆ หรือหลับมากไป',o:LIK3},
+  {q:'เหนื่อยง่าย หรือไม่ค่อยมีแรง',o:LIK3},
+  {q:'เบื่ออาหาร หรือกินมากเกินไป',o:LIK3},
+  {q:'รู้สึกไม่ดีกับตัวเอง คิดว่าตัวเองล้มเหลว หรือครอบครัวผิดหวัง',o:LIK3},
+  {q:'สมาธิไม่ดีเวลาทำสิ่งต่าง ๆ เช่น ดูโทรทัศน์ ฟังวิทยุ หรือทำงานที่ต้องใช้ความตั้งใจ',o:LIK3},
+  {q:'พูดช้า ทำอะไรช้าลงจนคนอื่นสังเกตเห็นได้ หรือกระวนกระวายจนอยู่ไม่นิ่งเหมือนที่เคย',o:LIK3},
+  {q:'คิดทำร้ายตัวเอง หรือคิดว่าถ้าตายไปคงจะดี',o:LIK3}
+ ],
+ res:a=>R_9Q(a.t,a.sc[8]||0),
+ apply:t=>({q9:String(t)}),
+ // แจ้งเตือนข้อ 9 ทันที แม้ยังตอบไม่ครบ
+ calc(){const a=itemsRead(this),done=a.n===a.N,i9=a.sc[8]||0;
+  let html=done?resHtml(this.res(a)):resHtml(lvl('info',`ตอบแล้ว ${a.n} จาก ${a.N} ข้อ`,`คะแนนรวมตอนนี้ ${a.t}/27`))+(i9>0?SELF_HARM_ALERT:'');
+  return{short:`${a.t}/27`+(done?'':` (ตอบ ${a.n}/${a.N})`),html,vals:done?this.apply(a.t):null}}
+});
+TOOLS.st5=mkItems({name:'ST-5 (ความเครียด)',desc:'5 ข้อ เต็ม 15 คะแนน แบบวัดความเครียดสวนปรุง',max:15,
+ intro:'ในช่วง 2–4 สัปดาห์ที่ผ่านมา ท่านมีอาการหรือความรู้สึกเหล่านี้บ่อยแค่ไหน',
+ items:[
+  {q:'มีปัญหาการนอน นอนไม่หลับ หรือนอนมาก',o:STO},
+  {q:'มีสมาธิน้อยลง',o:STO},
+  {q:'หงุดหงิด กระวนกระวาย ว้าวุ่นใจ',o:STO},
+  {q:'รู้สึกเบื่อ เซ็ง',o:STO},
+  {q:'ไม่อยากพบปะผู้คน',o:STO}
+ ],
+ res:a=>R_ST5(a.t),
+ apply:t=>({st5:String(t),burden:stBurden(t)})
+});
+
+/* ASSIST */
+const AQ=[
+ {id:'a2',q:'ในช่วง 3 เดือนที่ผ่านมา ท่านใช้สารนี้บ่อยเพียงใด',o:[['ไม่เคยเลย',0],['1–2 ครั้ง',2],['ทุกเดือน',3],['ทุกสัปดาห์',4],['ทุกวันหรือเกือบทุกวัน',6]]},
+ {id:'a3',q:'ในช่วง 3 เดือนที่ผ่านมา ท่านรู้สึกอยากใช้สารนี้อย่างรุนแรงบ่อยเพียงใด',o:[['ไม่เคยเลย',0],['1–2 ครั้ง',3],['ทุกเดือน',4],['ทุกสัปดาห์',5],['ทุกวันหรือเกือบทุกวัน',6]]},
+ {id:'a4',q:'ในช่วง 3 เดือนที่ผ่านมา การใช้สารนี้ทำให้เกิดปัญหาสุขภาพ สังคม กฎหมาย หรือการเงินบ่อยเพียงใด',o:[['ไม่เคยเลย',0],['1–2 ครั้ง',4],['ทุกเดือน',5],['ทุกสัปดาห์',6],['ทุกวันหรือเกือบทุกวัน',7]]},
+ {id:'a5',q:'ในช่วง 3 เดือนที่ผ่านมา การใช้สารนี้ทำให้ท่านไม่สามารถทำสิ่งที่ปกติคาดหวังจากท่านได้บ่อยเพียงใด',o:[['ไม่เคยเลย',0],['1–2 ครั้ง',5],['ทุกเดือน',6],['ทุกสัปดาห์',7],['ทุกวันหรือเกือบทุกวัน',8]]},
+ {id:'a6',q:'มีเพื่อน ญาติ หรือผู้อื่นแสดงความเป็นห่วงเกี่ยวกับการใช้สารนี้ของท่านหรือไม่',o:[['ไม่เคย',0],['เคย แต่ไม่ใช่ใน 3 เดือนที่ผ่านมา',3],['เคย ในช่วง 3 เดือนที่ผ่านมา',6]]},
+ {id:'a7',q:'ท่านเคยพยายามควบคุม ลด หรือหยุดใช้สารนี้ แต่ทำไม่สำเร็จหรือไม่',o:[['ไม่เคย',0],['เคย แต่ไม่ใช่ใน 3 เดือนที่ผ่านมา',3],['เคย ในช่วง 3 เดือนที่ผ่านมา',6]]}
+];
+const AQ8={id:'a8',q:'ท่านเคยใช้สารเสพติดชนิดใดโดยวิธีฉีดหรือไม่ (ไม่นับรวมในคะแนน)',o:[['ไม่เคย',0],['เคย แต่ไม่ใช่ใน 3 เดือนที่ผ่านมา',1],['เคย ในช่วง 3 เดือนที่ผ่านมา',2]]};
+const aOpts=q=>q.o.map(([l,s])=>`<label class="opt"><input type="radio" name="${q.id}" data-s="${s}"><span>${l}</span><em class="sc">${s}</em></label>`).join('');
+TOOLS.assist={name:'ASSIST (สารเสพติด)',desc:'คัดกรองความเสี่ยงการใช้สารเสพติด ประเมินทีละสาร (สารหลัก)',
+ render(){return `<div class="note">ประเมินสารหลักที่ผู้รับบริการใช้ครั้งละ 1 ชนิด ถ้ามีหลายสารให้ทำซ้ำทีละสาร (ข้อความย่อจากแบบประเมินมาตรฐาน)</div><div class="fld"><label>สารหลักที่ประเมิน</label><select id="asSub">${ASUB.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select></div>`+AQ.map(q=>`<div class="qb" id="blk_${q.id}"><div class="qt">${q.q}</div>${aOpts(q)}</div>`).join('')+`<div class="qb"><div class="qt">${AQ8.q}</div>${aOpts(AQ8)}</div><div id="toolRes"></div>`},
+ calc(){
+  const sub=+$('#asSub').value,pick=id=>{const c=$(`#toolBody input[name="${id}"]:checked`);return c?+c.dataset.s:null};
+  const skip=pick('a2')===0, tob=sub===0;
+  $('#blk_a3').style.display=$('#blk_a4').style.display=skip?'none':'';
+  $('#blk_a5').style.display=(skip||tob)?'none':'';
+  const need=AQ.filter(q=>!(skip&&['a3','a4','a5'].includes(q.id))&&!(tob&&q.id==='a5'));
+  let t=0,n=0;need.forEach(q=>{const v=pick(q.id);if(v!==null){t+=v;n++}});
+  const done=n===need.length, i8=pick('a8')||0;
+  if(!done)return{short:`${t} (ตอบ ${n}/${need.length})`,html:resHtml(lvl('info',`ตอบแล้ว ${n} จาก ${need.length} ข้อ`,`คะแนนรวมตอนนี้ ${t}`)),vals:null};
+  const risk=assistRisk(sub,t);
+  const txt={ต่ำ:'ให้คำแนะนำสั้น ๆ ชื่นชม และส่งเสริมให้คงพฤติกรรมเดิม',ปานกลาง:'ควรได้รับการแนะนำแบบสั้น (Brief intervention) ติดตามต่อเนื่อง และรายงานอาจารย์พี่เลี้ยง',สูง:'รายงานอาจารย์พี่เลี้ยงเพื่อประเมินและส่งต่อรับการบำบัดต่อเนื่อง'}[risk];
+  const lv={ต่ำ:'ok',ปานกลาง:'warn',สูง:'bad'}[risk];
+  const extra=i8>0?`<div class="rbox alert" style="margin-top:10px">มีประวัติใช้สารเสพติดด้วยการฉีด → รายงานอาจารย์พี่เลี้ยงเพื่อพิจารณาประเมินความเสี่ยงเพิ่มเติม</div>`:'';
+  return{short:`${t} เสี่ยง${risk}`,html:resHtml(lvl(lv,`${ASUB[sub].split(' (')[0]} คะแนน ${t} ความเสี่ยง${risk}`,txt,extra)),vals:{assistSub:ASUB[sub].split(' (')[0],assistScore:String(t),assistRisk:risk}}
+ }};
+
+/* TUG + นาฬิกาจับเวลา */
+let sw={run:false,t0:0,acc:0,int:null};
+function swMs(){return sw.acc+(sw.run?Date.now()-sw.t0:0)}
+function swShow(){const e=$('#swDisp');if(e)e.textContent=(swMs()/1000).toFixed(1)}
+function stopSw(){if(sw.int)clearInterval(sw.int);sw={run:false,t0:0,acc:0,int:null}}
+TOOLS.tug={name:'TUG (Timed Up and Go)',desc:'ทดสอบการลุก เดิน 3 เมตร กลับมานั่ง จับเวลา เสี่ยงหกล้มเมื่อ ≥ 12 วินาที',
+ render(){stopSw();return `<div class="note">ให้ผู้รับบริการนั่งพิงเก้าอี้ที่มีที่พักแขน เมื่อสั่งเริ่ม ให้ลุกขึ้น เดินไปข้างหน้า 3 เมตร หมุนตัว เดินกลับ และนั่งลงพิงพนัก จับเวลาตั้งแต่เริ่มลุกจนนั่งพิงพนัก (ใช้อุปกรณ์ช่วยเดินที่ใช้ประจำได้)</div>
+ <div class="card"><div class="swd" id="swDisp">0.0</div><div class="swr"><button class="btn primary" data-act="swgo" id="swGo">เริ่มจับเวลา</button><button class="btn" data-act="swreset" style="flex:0 0 32%">ล้างค่า</button></div></div>
+ <div class="fld"><label>เวลาที่ได้ (วินาที) พิมพ์เองได้</label><input type="number" inputmode="decimal" step="0.1" min="0" id="tugSec"></div><div id="toolRes"></div>`},
+ calc(){const v=parseFloat($('#tugSec').value);
+  if(!(v>=0))return{short:'ยังไม่มีเวลา',html:resHtml(lvl('info','กรอกหรือจับเวลาก่อน','')),vals:null};
+  return{short:`${v.toFixed(1)} วินาที`,html:resHtml(R_TUG(v)),vals:{tug:v.toFixed(1)}}}};
+
+/* Thai FRAT (บันทึกคะแนน) */
+TOOLS.frat={name:'Thai FRAT (เสี่ยงพลัดตกหกล้ม)',desc:'บันทึกคะแนนรวมจากแบบประเมิน Thai FRAT ฉบับทางการ',
+ render(){return `<div class="note">ระบบนี้ยังไม่มีข้อคำถามรายข้อและเกณฑ์แปลผลของ Thai FRAT ให้ประเมินตามแบบฉบับทางการ/คู่มือหลักสูตร แล้วกรอกคะแนนรวมที่ได้เพื่อนำไปใส่ในฟอร์ม</div><div class="fld"><label>คะแนนรวม Thai FRAT</label><input type="number" inputmode="numeric" min="0" id="fratScore"></div><div id="toolRes"></div>`},
+ calc(){const v=parseInt($('#fratScore').value,10);
+  if(isNaN(v))return{short:'ยังไม่ได้กรอก',html:'',vals:null};
+  return{short:`${v} คะแนน`,html:resHtml(lvl('info','Thai FRAT '+v+' คะแนน','แปลผลตามเกณฑ์ของแบบประเมินฉบับทางการ แล้วเลือก “เสี่ยงต่ำ/เสี่ยงสูง” ในฟอร์ม')),vals:{frat:String(v)}}}};
+
+/* DSPM / DAIM (บันทึกผล) */
+const DOM=[['GM','กล้ามเนื้อมัดใหญ่ (GM)','GM'],['FM','กล้ามเนื้อมัดเล็กและสติปัญญา (FM)','FM'],['RL','เข้าใจภาษา (RL)','RL'],['EL','ใช้ภาษา (EL)','EL'],['PS','ช่วยเหลือตนเองและสังคม (PS)','PS (ส่งต่อ)']];
+TOOLS.dspm={name:'DSPM / DAIM (พัฒนาการเด็ก)',desc:'บันทึกผลผ่าน/ไม่ผ่านรายด้านของ DSPM แล้วสรุป “สมวัย/สงสัยล่าช้า”',
+ render(){return `<div class="note">ประเมินทักษะตามช่วงอายุจากคู่มือ DSPM แล้วบันทึกผลรายด้านที่นี่ ระบบยังไม่มีรายการทักษะรายอายุของ DSPM และข้อคำถามของ DAIM</div><div class="fld" style="max-width:220px"><label>อายุเด็ก (เดือน)</label><input type="number" inputmode="numeric" min="0" id="dsAge"></div>`+DOM.map(([k,l])=>`<div class="qb"><div class="qt">${l}</div><div class="chips" style="margin:0"><label class="chip"><input type="radio" name="ds_${k}" value="ผ่าน"><span>ผ่าน</span></label><label class="chip"><input type="radio" name="ds_${k}" value="ไม่ผ่าน"><span>ไม่ผ่าน</span></label></div></div>`).join('')+'<div id="toolRes"></div>'},
+ calc(){const rs=DOM.map(([k,l,v])=>{const c=$(`#toolBody input[name="ds_${k}"]:checked`);return{k,l,v,r:c?c.value:null}});
+  const done=rs.filter(x=>x.r),fails=rs.filter(x=>x.r==='ไม่ผ่าน'),age=$('#dsAge').value;
+  const mk=(vals)=>{if(age)vals.cAge=String(age);return vals};
+  if(!done.length)return{short:'ยังไม่ได้ประเมิน',html:'',vals:null};
+  if(fails.length)return{short:`สงสัยล่าช้า ${fails.map(x=>x.k).join(', ')}`,html:resHtml(lvl('warn','สงสัยล่าช้า ด้าน '+fails.map(x=>x.k).join(', '),'ให้ผู้ดูแลฝึกทักษะที่ไม่ผ่านตามคู่มือ DSPM แล้วประเมินซ้ำ (โดยทั่วไปภายใน 1 เดือน) หากยังไม่ผ่านให้รายงานอาจารย์พี่เลี้ยงเพื่อส่งต่อ ตรวจรายละเอียดกับคู่มือ')),vals:mk({dspm:'สงสัยล่าช้า',dspmAreas:fails.map(x=>x.v)})};
+  if(done.length<5)return{short:`ประเมินแล้ว ${done.length}/5 ด้าน`,html:resHtml(lvl('info',`ประเมินแล้ว ${done.length} จาก 5 ด้าน`,'ผ่านทุกด้านที่ประเมินแล้ว ประเมินด้านที่เหลือให้ครบ')),vals:null};
+  return{short:'สมวัย',html:resHtml(lvl('ok','สมวัย','ผ่านครบทั้ง 5 ด้าน ส่งเสริมพัฒนาการตามวัยต่อ')),vals:mk({dspm:'สมวัย',dspmAreas:[]})}}};
+
+/* ---------- ตัวควบคุมหน้า ---------- */
+let toolFrom='home',toolId=null,toolVals=null;
+function openTools(from){toolFrom=from;toolId=null;show('toolsView');renderTools()}
+function renderTools(){
+  stopSw();
+  $('#toolsTitle').textContent=toolId?TOOLS[toolId].name:'ภาคผนวก เครื่องมือประเมิน';
+  const b=$('#toolBody'),bar=$('#toolBar');
+  if(!toolId){
+    bar.style.display='none';
+    b.innerHTML=Object.keys(TOOLS).map(id=>`<button class="tcard" data-t="${id}"><b>${TOOLS[id].name}</b><span>${TOOLS[id].desc}</span></button>`).join('')+`<div class="note">คะแนนที่คำนวณได้ใช้เป็นข้อมูลประกอบการดูแล ไม่ใช่การวินิจฉัย ข้อความคำถามเป็นฉบับย่อ ให้ตรวจเทียบกับคู่มือหลักสูตรเมื่อสงสัย</div>`;
+    window.scrollTo(0,0);return;
+  }
+  bar.style.display='flex';
+  $('#toolApply').style.display=toolFrom==='form'?'':'none';
+  b.innerHTML=TOOLS[toolId].render();
+  updateTool();window.scrollTo(0,0);
+}
+function updateTool(){
+  if(!toolId)return;
+  const r=TOOLS[toolId].calc();
+  const box=$('#toolRes');if(box)box.innerHTML=r.html||'';
+  $('#toolShort').textContent=r.short||'';
+  toolVals=r.vals;$('#toolApply').disabled=!r.vals;
+}
+function applyToForm(vals){
+  let n=0;
+  for(const k in vals){
+    const v=vals[k],els=$$(`#secs [data-k="${k}"]`);
+    if(!els.length)continue;
+    const t=els[0].type;
+    if(t==='checkbox')els.forEach(e=>e.checked=v.includes(e.value));
+    else if(t==='radio')els.forEach(e=>{e.checked=e.value===v;if(e.checked)last[e.name]=v});
+    else{els[0].value=v;els[0].dispatchEvent(new Event('input',{bubbles:true}))}
+    n++;
+  }
+  changed();return n;
+}
+$('#toolBody').addEventListener('click',e=>{
+  const t=e.target.closest('[data-t]');if(t&&!toolId){toolId=t.dataset.t;renderTools();return}
+  const o=e.target.closest('[data-open]');if(o){toolId=o.dataset.open;renderTools();return}
+  const a=e.target.closest('[data-act]');if(!a)return;
+  if(a.dataset.act==='swgo'){
+    if(sw.run){sw.acc+=Date.now()-sw.t0;sw.run=false;clearInterval(sw.int);swShow();$('#swGo').textContent='จับเวลาต่อ';$('#tugSec').value=(sw.acc/1000).toFixed(1);updateTool()}
+    else{sw.t0=Date.now();sw.run=true;sw.int=setInterval(swShow,100);$('#swGo').textContent='หยุด'}
+  }
+  if(a.dataset.act==='swreset'){stopSw();swShow();$('#swGo').textContent='เริ่มจับเวลา';$('#tugSec').value='';updateTool()}
+});
+$('#toolBody').addEventListener('input',updateTool);
+$('#toolBody').addEventListener('change',updateTool);
+$('#toolBack').onclick=()=>{if(toolId){toolId=null;renderTools()}else{stopSw();show(toolFrom==='form'?'formView':'home')}};
+$('#toolApply').onclick=()=>{
+  if(!toolVals)return;
+  const n=applyToForm(toolVals);
+  if(!n){toast('แบบนี้ไม่มีช่องสำหรับคะแนนนี้');return}
+  toast('ใส่ผลในฟอร์มแล้ว');
+  stopSw();toolId=null;show('formView');
+};
+$('#toolsBtn').onclick=()=>openTools('home');
+
+/* ---------- ล็อกอิน / บทบาท ---------- */
+const ROLE_STUDENT='อสพ.',ROLE_STAFF='เจ้าหน้าที่',MENTOR_KEYS=['opinion','opinionFix','suggest','mentorName','mentorDate'];
+let TOKEN=store.get('asp_token')||'',ME=null,curLocked=false;
+const errMsg=e=>String((e&&e.message)||e).replace(/^(Error|Exception):\s*/,'');
+function api(fn,...a){return gs(fn,TOKEN,...a).catch(e=>{if(errMsg(e).includes('AUTH')){logoutLocal();toast('หมดเวลาการใช้งาน กรุณาเข้าสู่ระบบใหม่')}throw e})}
+function logoutLocal(){TOKEN='';store.del('asp_token');ME=null;dirty=false;records=[];$('#list').innerHTML='';$('#secs').innerHTML='';show('loginView')}
+async function enterApp(u){
+  ME=u;store.set('asp_me',JSON.stringify(u));await loadDB(u.id);const staff=u.role===ROLE_STAFF;
+  $('#meName').textContent=u.name;
+  $('#meRole').textContent=(staff?'เจ้าหน้าที่ (อาจารย์พี่เลี้ยง)':'อสพ.')+' รหัส '+u.id;
+  $('#usersBtn').style.display=staff?'':'none';
+  $('#searchCard').style.display=staff?'':'none';
+  $$('.newBtn').forEach(b=>b.style.display=staff?'none':'');
+  $('#who').value='';$('#stFilter').value='';
+  show('home');updateNet();await loadList();syncPending();prefetch();
+}
+async function boot(){
+  if(!TOKEN){show('loginView');return}
+  try{await enterApp(await gs('whoami',TOKEN))}
+  catch(e){
+    if(isNet(e)){
+      let me=null;try{me=JSON.parse(store.get('asp_me')||'null')}catch(_){}
+      if(me&&me.id){offline=true;await enterApp(me);return}
+      $('#lgErr').textContent='ออฟไลน์ ต้องมีสัญญาณอินเทอร์เน็ตเพื่อเข้าสู่ระบบครั้งแรก';show('loginView');return;
+    }
+    logoutLocal();
+  }
+}
+$('#loginBtn').onclick=async()=>{
+  const id=$('#lgId').value.trim(),pin=$('#lgPin').value;
+  if(!id||!pin){$('#lgErr').textContent='กรอกรหัสประจำตัวและรหัสผ่าน';return}
+  const b=$('#loginBtn');b.disabled=true;b.textContent='กำลังเข้าสู่ระบบ…';$('#lgErr').textContent='';
+  try{const r=await gs('login',id,pin);TOKEN=r.token;store.set('asp_token',TOKEN);$('#lgPin').value='';enterApp(r.user)}
+  catch(e){$('#lgErr').textContent=errMsg(e)}
+  finally{b.disabled=false;b.textContent='เข้าสู่ระบบ'}
+};
+$('#lgPin').addEventListener('keydown',e=>{if(e.key==='Enter')$('#loginBtn').click()});
+$('#lgId').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lgPin').focus()});
+$('#logoutBtn').onclick=()=>{
+  const n=pendingCount();
+  if(dirty&&!confirm('มีข้อมูลที่ยังไม่ได้บันทึก ออกจากระบบ?'))return;
+  if(n&&!confirm(`มี ${n} รายการที่ยังไม่ได้ส่งขึ้นระบบ ข้อมูลจะยังอยู่ในเครื่อง และส่งเมื่อล็อกอินอีกครั้งตอนมีสัญญาณ ออกจากระบบ?`))return;
+  gs('logout',TOKEN).catch(()=>{});
+  DB.list=[];DB.recs={};persist();store.del('asp_me');logoutLocal();
+};
+
+/* กำหนดสิทธิ์แก้ไขในฟอร์ม: อสพ. แก้ได้ทุกส่วนยกเว้นความเห็นอาจารย์ / เจ้าหน้าที่แก้ได้เฉพาะความเห็นอาจารย์ */
+function applyRole(d){
+  const staff=ME.role===ROLE_STAFF;curLocked=!staff&&!!d._locked;
+  $$('#secs [data-k]').forEach(e=>{const k=e.dataset.k;
+    e.disabled=staff?!MENTOR_KEYS.includes(k):(MENTOR_KEYS.includes(k)||curLocked||k==='trainee')});
+  $('#saveBtn').style.display=curLocked?'none':'';
+  $('#saveBtn').textContent=staff?'บันทึกความเห็น':'บันทึก';
+  const tl=$('#steps .tl');if(tl)tl.style.display=curLocked?'none':'';
+}
+
+/* เปลี่ยนรหัสผ่าน */
+$('#pinBtn').onclick=()=>{$('#pOld').value=$('#pNew').value=$('#pNew2').value='';$('#pErr').textContent='';show('pinView')};
+$('#pinBack').onclick=()=>show('home');
+$('#pSave').onclick=async()=>{
+  const o=$('#pOld').value,n=$('#pNew').value,n2=$('#pNew2').value;
+  if(n!==n2){$('#pErr').textContent='รหัสผ่านใหม่ทั้งสองครั้งไม่ตรงกัน';return}
+  try{await api('changePin',o,n);toast('เปลี่ยนรหัสผ่านแล้ว');show('home')}catch(e){$('#pErr').textContent=errMsg(e)}
+};
+
+/* จัดการผู้ใช้ */
+let usersCache=[];
+async function openUsers(){clearUserForm();$('#uImportRes').innerHTML='';show('usersView');await loadUsers()}
+async function loadUsers(){
+  try{usersCache=await api('listUsers');renderUsers()}
+  catch(e){$('#uList').innerHTML=`<div class="empty">${esc(errMsg(e))}</div>`}
+}
+function renderUsers(){
+  $('#uList').innerHTML=usersCache.map(u=>`<div class="item" data-uid="${esc(u.id)}" style="cursor:pointer"><div class="t">${esc(u.name)} <span class="badge">${esc(u.role)}</span>${u.active!=='ใช้งาน'?' <span class="badge fix">ปิดใช้งาน</span>':''}</div><div class="s" style="margin:0">รหัส ${esc(u.id)} (แตะเพื่อแก้ไข/ตั้งรหัสผ่านใหม่)</div></div>`).join('')||'<div class="empty">ยังไม่มีผู้ใช้</div>';
+}
+function clearUserForm(){$('#uId').value=$('#uName').value=$('#uPin').value='';$('#uId').disabled=false;$('#uRole').value=ROLE_STUDENT;$('#uActive').value='ใช้งาน';$('#uErr').textContent='';$('#uFormTitle').textContent='เพิ่มผู้ใช้ใหม่'}
+$('#usersBtn').onclick=openUsers;
+$('#usersBack').onclick=()=>show('home');
+$('#uClear').onclick=clearUserForm;
+$('#uList').addEventListener('click',e=>{
+  const it=e.target.closest('[data-uid]');if(!it)return;
+  const u=usersCache.find(x=>x.id===it.dataset.uid);if(!u)return;
+  $('#uId').value=u.id;$('#uId').disabled=true;$('#uName').value=u.name;$('#uRole').value=u.role;$('#uActive').value=u.active;$('#uPin').value='';
+  $('#uFormTitle').textContent='แก้ไขผู้ใช้ '+u.id;window.scrollTo(0,0);
+});
+$('#uSave').onclick=async()=>{
+  $('#uErr').textContent='';
+  try{await api('saveUser',{id:$('#uId').value.trim(),name:$('#uName').value.trim(),role:$('#uRole').value,active:$('#uActive').value,pin:$('#uPin').value});
+    toast('บันทึกผู้ใช้แล้ว');clearUserForm();loadUsers()}
+  catch(e){$('#uErr').textContent=errMsg(e)}
+};
+$('#uImport').onclick=async()=>{
+  const t=$('#uBulk').value.trim();if(!t){toast('วางรายชื่อก่อน');return}
+  try{
+    const r=await api('importUsers',t);
+    $('#uImportRes').innerHTML='<div class="note" style="margin:0 0 6px"><b>จดรหัสผ่านไว้แจกให้ อสพ. รหัสผ่านจะไม่แสดงอีก</b></div><table class="utbl"><tr><th>รหัส</th><th>ชื่อ</th><th>รหัสผ่าน</th><th>ผล</th></tr>'+r.map(x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.name)}</td><td><b>${esc(x.pin)}</b></td><td>${esc(x.status)}</td></tr>`).join('')+'</table>';
+    $('#uBulk').value='';loadUsers();
+  }catch(e){toast(errMsg(e))}
+};
+
+/* ---------- ข้อมูลในเครื่อง / ออฟไลน์ ---------- */
+const memKV={};
+const idb=(()=>{
+  let dbp;
+  const open=()=>dbp||(dbp=new Promise((ok,no)=>{const r=indexedDB.open('asp-visit',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
+  const tx=(m,f)=>open().then(d=>new Promise((ok,no)=>{const t=d.transaction('kv',m),q=f(t.objectStore('kv'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)}));
+  return{
+    get:k=>tx('readonly',s=>s.get(k)).catch(()=>memKV[k]),
+    set:(k,v)=>{memKV[k]=v;return tx('readwrite',s=>s.put(v,k)).catch(()=>{})}
+  };
+})();
+let DB={list:[],recs:{},pending:{}},offline=false,syncing=false,curKnown=false;
+const newId=()=>(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});
+async function loadDB(uid){let d=null;try{d=await idb.get('u_'+uid)}catch(e){}DB=d||{};DB.list=DB.list||[];DB.recs=DB.recs||{};DB.pending=DB.pending||{}}
+function persist(){if(ME)idb.set('u_'+ME.id,DB)}
+const pendingCount=()=>Object.keys(DB.pending).length;
+const isNet=e=>!!(e&&e.net);
+function setOffline(v){offline=!!v;updateNet()}
+function updateNet(){
+  const bar=$('#netBar');if(!bar)return;
+  const n=pendingCount(),parts=[];
+  if(offline)parts.push('<b>ออฟไลน์</b> บันทึกจะเก็บไว้ในเครื่อง และส่งอัตโนมัติเมื่อมีสัญญาณ');
+  if(n)parts.push(`รอส่งขึ้นระบบ ${n} รายการ`+(offline?'':' <button class="btn" id="syncNow" style="display:inline-block;width:auto;min-height:36px;padding:0 12px;margin-left:8px">ส่งตอนนี้</button>'));
+  bar.style.display=parts.length?'block':'none';bar.innerHTML=parts.join('<br>');
+}
+const summaryOf=d=>({id:d.id,formType:d.formType||'04',caseNo:d.caseNo||'',clientCode:d.clientCode||'',visitNo:d.visitNo||'',visitDate:d.visitDate||'',trainee:d.trainee||(ME?ME.name:''),owner:ME?ME.id:''});
+function mergeList(){
+  const pend=DB.pending,out=[];
+  DB.list.forEach(r=>{if(!pend[r.id])out.push(r)});
+  Object.keys(pend).forEach(id=>{const p=pend[id],old=DB.list.find(r=>r.id===id);
+    out.push(Object.assign({},old||{},summaryOf(Object.assign({id},p.data)),{pending:true,pendErr:p.err||'',review:(old&&old.review)||''}))});
+  return out.sort((a,b)=>((b.visitDate||'')+(b.updated||'')).localeCompare((a.visitDate||'')+(a.updated||'')));
+}
+function upsertList(d,r){
+  const s=Object.assign(summaryOf(d),{review:(r&&r.review)||'',updated:(r&&r.updated)||''});
+  const i=DB.list.findIndex(x=>x.id===d.id);
+  if(i>=0)DB.list[i]=Object.assign({},DB.list[i],s,{owner:DB.list[i].owner||s.owner});else DB.list.unshift(s);
+}
+async function loadList(){
+  try{DB.list=await api('listRecords');setOffline(false);persist()}
+  catch(e){if(isNet(e))setOffline(true);else if(!errMsg(e).includes('AUTH'))toast(errMsg(e))}
+  records=mergeList();renderList();updateNet();
+}
+async function fetchRecord(id){
+  const p=DB.pending[id];
+  if(p)return Object.assign({},p.data,{id});
+  try{const d=await api('getRecord',id);setOffline(false);DB.recs[id]=d;persist();return d}
+  catch(e){
+    if(isNet(e)){setOffline(true);if(DB.recs[id])return DB.recs[id];throw new Error('รายการนี้ยังไม่เคยเปิดขณะมีสัญญาณ จึงดูแบบออฟไลน์ไม่ได้')}
+    throw e;
+  }
+}
+/* ส่งบันทึกขึ้นระบบ ถ้าไม่มีสัญญาณให้เก็บเข้าคิวในเครื่อง คืนค่า 'online' หรือ 'queued' */
+async function submitRecord(d,known){
+  const id=d.id,prev=DB.pending[id];
+  try{
+    const r=await api('saveRecord',d);
+    setOffline(false);delete DB.pending[id];DB.recs[id]=Object.assign({},d);upsertList(d,r);persist();
+    return 'online';
+  }catch(e){
+    if(!isNet(e))throw e;
+    setOffline(true);
+    DB.pending[id]={id,data:d,isNew:prev?prev.isNew:!known,ts:Date.now()};persist();
+    return 'queued';
+  }
+}
+async function syncPending(){
+  if(syncing||!ME||!pendingCount())return;
+  syncing=true;let ok=0,fail=0;
+  try{
+    const ids=Object.keys(DB.pending).sort((a,b)=>DB.pending[a].ts-DB.pending[b].ts);
+    for(const id of ids){
+      const p=DB.pending[id];if(!p)continue;
+      try{
+        const r=await api('saveRecord',Object.assign({},p.data,{id}));
+        delete DB.pending[id];DB.recs[id]=Object.assign({},p.data,{id});upsertList(Object.assign({},p.data,{id}),r);ok++;setOffline(false);
+      }catch(e){
+        if(isNet(e)){setOffline(true);break}
+        if(errMsg(e).includes('AUTH'))break;
+        p.err=errMsg(e);fail++;
+      }
+    }
+  }finally{syncing=false;persist();records=mergeList();renderList();updateNet()}
+  if(ok)toast(`ส่งข้อมูลแล้ว ${ok} รายการ`);
+  if(fail)toast(`ส่งไม่สำเร็จ ${fail} รายการ ดูข้อความสีแดงในรายการ`);
+}
+async function prefetch(){   // โหลดรายการล่าสุดของ อสพ. เก็บไว้เปิดดู/แก้ไขตอนออฟไลน์
+  if(!ME||ME.role===ROLE_STAFF||offline)return;
+  const ids=DB.list.slice(0,15).map(r=>r.id).filter(id=>!DB.recs[id]&&!DB.pending[id]);
+  for(const id of ids){try{DB.recs[id]=await api('getRecord',id)}catch(e){if(isNet(e)||errMsg(e).includes('AUTH'))break}}
+  persist();
+}
+$('#netBar').addEventListener('click',e=>{if(e.target.id==='syncNow')syncPending()});
+window.addEventListener('online',()=>{if(ME){setOffline(false);syncPending();loadList()}});
+window.addEventListener('offline',()=>{if(ME)setOffline(true)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ME&&pendingCount())syncPending()});
+setInterval(()=>{if(ME&&pendingCount()&&navigator.onLine!==false)syncPending()},30000);
+
+/* ติดตั้งแอป */
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('#installBtn').style.display=''});
+$('#installBtn').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('#installBtn').style.display='none'};
+window.addEventListener('appinstalled',()=>{$('#installBtn').style.display='none'});
+(function(){
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  if(ios&&!standalone){const h=$('#installHint');h.style.display='';h.textContent='iPhone/iPad: กดปุ่มแชร์ใน Safari แล้วเลือก “เพิ่มไปยังหน้าจอโฮม” เพื่อใช้เป็นแอปและเก็บข้อมูลออฟไลน์ได้ต่อเนื่อง'}
+})();
+
+/* ---------- เริ่มต้น ---------- */
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+boot();
+</script>
+</body>
+</html>
